@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0F1C2B">
+<title>Tank-App</title>
+<style>
+/* Plan: Anzeige fürs Auto. Ein Blick muss reichen: Empfehlung als große grüne Kachel,
+   Preise in sehr großen Ziffern, darunter die Liste. Bedienung nur im Stand, deshalb große Tasten. */
+:root{
+  --bg:#EEF1F4; --card:#FFFFFF; --ink:#0F1C2B; --muted:#566475; --line:#D3DAE2;
+  --accent:#0A6B46; --accent-ink:#FFFFFF; --pace:#1B49B8; --warn:#A8480A; --tap:#E3E8EE;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0A1017; --card:#141D27; --ink:#EEF3F8; --muted:#94A3B4; --line:#263342;
+    --accent:#2BCB85; --accent-ink:#04241A; --pace:#93B5FF; --warn:#FFB45E; --tap:#1E2A37;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0A1017; --card:#141D27; --ink:#EEF3F8; --muted:#94A3B4; --line:#263342;
+  --accent:#2BCB85; --accent-ink:#04241A; --pace:#93B5FF; --warn:#FFB45E; --tap:#1E2A37;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.35 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  font-variant-numeric:tabular-nums}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.wrap{max-width:720px;margin:0 auto;padding:10px 12px 28px}
+[hidden]{display:none!important}
+
+/* Statuszeile */
+.status{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:14px;color:var(--muted);padding:2px 2px 10px;min-height:58px}
+.status b{color:var(--ink);font-weight:600}
+.status .warn{color:var(--warn);font-weight:600}
+.status .gear{margin-left:auto;min-width:48px;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-size:15px;padding:0 12px}
+
+/* Empfehlung */
+.rec{background:var(--accent);color:var(--accent-ink);border-radius:18px;padding:14px 16px 16px}
+.rec .tag{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.9}
+.rec .name{font-size:22px;font-weight:700;line-height:1.2;margin-top:4px;overflow-wrap:anywhere}
+.rec .addr{font-size:16px;opacity:.92}
+.rec .big{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-top:6px}
+.rec .price{font-size:clamp(64px,21vw,120px);font-weight:800;line-height:.95;letter-spacing:-.02em}
+.rec .price sup{font-size:.45em;vertical-align:top;position:relative;top:.12em;margin-left:.04em}
+.rec .dist{font-size:clamp(26px,8vw,40px);font-weight:700;white-space:nowrap;padding-bottom:.12em}
+.rec .why{font-size:16px;margin-top:8px}
+.rec .sub{font-size:15px;opacity:.92}
+.rec a.go{display:inline-block;margin-top:12px;background:var(--accent-ink);color:var(--accent);
+  font-weight:700;text-decoration:none;border-radius:12px;padding:12px 18px;min-height:48px}
+.note{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;font-size:17px}
+.note h2{margin:0 0 6px;font-size:20px}
+.note p{margin:6px 0}
+
+/* Bedienung */
+.ctl{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+.seg{display:flex;background:var(--tap);border-radius:12px;padding:4px;gap:4px}
+.seg button{border:0;background:transparent;border-radius:9px;min-height:44px;padding:0 16px;font-weight:600;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.18)}
+.fix{display:flex;align-items:center;min-height:52px;padding:0 16px;background:var(--tap);border-radius:12px;font-weight:700;font-size:18px}
+.fix small{font-weight:400;color:var(--muted);font-size:14px;margin-left:8px}
+.rad{display:flex;align-items:center;background:var(--tap);border-radius:12px;padding:4px;gap:4px}
+.rad button{border:0;background:var(--card);border-radius:9px;min-width:48px;min-height:44px;font-size:24px;font-weight:700;line-height:1}
+.rad output{min-width:76px;text-align:center;font-weight:700;font-size:18px}
+
+/* Liste */
+.list{list-style:none;margin:0;padding:0;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.list li+li{border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:center;width:100%;border:0;background:transparent;text-align:left;padding:12px 14px}
+.row .t{font-size:18px;font-weight:600;overflow-wrap:anywhere}
+.row .a{font-size:14px;color:var(--muted)}
+.row .p{font-size:34px;font-weight:800;line-height:1;text-align:right;letter-spacing:-.01em}
+.row .p sup{font-size:.5em;vertical-align:top;position:relative;top:.08em}
+.row .d{font-size:14px;color:var(--muted);text-align:right;white-space:nowrap}
+.row.isrec .p{color:var(--accent)}
+.row.closed{opacity:.55}
+.badge{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:1px 6px;margin-right:6px;vertical-align:1px;border:1.5px solid currentColor}
+.badge.pace{color:var(--pace)}
+.badge.club{color:var(--muted)}
+.more{display:flex;flex-wrap:wrap;gap:8px;padding:0 14px 14px}
+.more a,.more button{min-height:46px;display:inline-flex;align-items:center;border:1px solid var(--line);background:var(--tap);border-radius:10px;padding:0 14px;text-decoration:none;color:var(--ink);font-weight:600}
+.empty{padding:18px 14px;color:var(--muted)}
+
+/* Einstellungen */
+.set{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:12px}
+.set h2{margin:0 0 4px;font-size:20px}
+.set .f{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.set .f:first-of-type{border-top:0}
+.set label{font-weight:600}
+.set small{grid-column:1/-1;color:var(--muted);font-size:14px}
+.set input[type="number"]{width:96px;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:0 10px;text-align:right}
+.set input[type="checkbox"]{width:26px;height:26px;accent-color:var(--accent)}
+.set select{min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:0 10px}
+.keyrow{display:flex;gap:8px;grid-column:1/-1}
+.keyrow input{flex:1;min-width:0;min-height:48px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:0 12px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:15px}
+.btn{min-height:48px;border:0;border-radius:12px;background:var(--ink);color:var(--bg);font-weight:700;padding:0 18px}
+.btn.ghost{background:var(--tap);color:var(--ink);border:1px solid var(--line)}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+
+footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:14px;font-size:12.5px;color:var(--muted)}
+footer a{color:inherit}
+footer .ki{margin-left:auto;text-align:right}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="status" id="status" aria-live="polite">
+    <span id="stGps">Standort: wird gesucht …</span>
+    <span id="stData"></span>
+    <span id="stWake"></span>
+    <button class="gear" id="btnSet" type="button" aria-expanded="false" aria-controls="settings">Einstellungen</button>
+  </div>
+
+  <section id="hero" aria-live="polite"></section>
+
+  <div class="ctl" id="ctl" hidden>
+    <div class="fix" id="fuelFix" hidden></div>
+    <div class="seg" id="fuelSeg" role="group" aria-label="Kraftstoff">
+      <button type="button" data-fuel="diesel">Diesel</button>
+      <button type="button" data-fuel="e10">Super E10</button>
+    </div>
+    <div class="rad" role="group" aria-label="Umkreis">
+      <button type="button" id="radMinus" aria-label="Umkreis kleiner">−</button>
+      <output id="radOut">5 km</output>
+      <button type="button" id="radPlus" aria-label="Umkreis größer">+</button>
+    </div>
+    <div class="seg" role="group" aria-label="Sortierung">
+      <button type="button" data-sort="preis">Preis</button>
+      <button type="button" data-sort="naehe">Nähe</button>
+    </div>
+  </div>
+
+  <ul class="list" id="list" hidden></ul>
+
+  <section class="set" id="settings" hidden>
+    <h2>Einstellungen</h2>
+    <div class="f">
+      <label for="apiKey">Tankerkönig-Schlüssel</label><span></span>
+      <div class="keyrow">
+        <input id="apiKey" type="password" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx">
+        <button class="btn ghost" id="btnShowKey" type="button">Zeigen</button>
+      </div>
+      <small>Der Schlüssel bleibt nur auf diesem Handy gespeichert. Er geht nur an Tankerkönig.</small>
+    </div>
+    <div class="f"><label for="litersDiesel">Diesel-Auto: Liter je Tankung</label><input id="litersDiesel" type="number" min="5" max="150" step="1"></div>
+    <div class="f"><label for="litersE10">E10-Auto: Liter je Tankung</label><input id="litersE10" type="number" min="5" max="150" step="1">
+      <small>Die App rechnet mit der Menge des Autos, das gerade fährt. Trage ein, wie viel Du meist tankst.</small></div>
+    <div class="f"><label for="detour">Umweg in € je km</label><input id="detour" type="number" min="0" max="2" step="0.05">
+      <small>Rechnet die Entfernung (Luftlinie, einfache Strecke) in die Kosten ein. 0 schaltet das aus.</small></div>
+    <div class="f"><label for="paceTol">PACE darf teurer sein (€ je Tankung)</label><input id="paceTol" type="number" min="0" max="20" step="0.1"></div>
+    <div class="f"><label for="club">Shell: ClubSmart-Rabatt einrechnen</label><input id="club" type="checkbox"></div>
+    <div class="f"><label for="clubCt">ClubSmart-Rabatt in Cent je Liter</label><input id="clubCt" type="number" min="0" max="20" step="0.5"></div>
+    <div class="f"><label for="closed">Geschlossene Tankstellen zeigen</label><input id="closed" type="checkbox"></div>
+    <div class="f"><label for="wake">Bildschirm anlassen</label><input id="wake" type="checkbox"></div>
+    <div class="f"><label for="theme">Darstellung</label>
+      <select id="theme"><option value="auto">Wie das Handy</option><option value="light">Hell</option><option value="dark">Dunkel</option></select></div>
+    <div class="acts">
+      <button class="btn" id="btnSave" type="button">Speichern</button>
+      <button class="btn ghost" id="btnReload" type="button">Preise neu laden</button>
+    </div>
+  </section>
+
+  <footer>
+    <span>Preise: MTS-K über <a href="https://creativecommons.tankerkoenig.de" target="_blank" rel="noopener">Tankerkönig</a>, Lizenz CC BY 4.0. Entfernung in Luftlinie.</span>
+    <span class="ki">KI-erstellt</span>
+  </footer>
+</div>
+
+<script>
+'use strict';
+/* ---------- Feste Werte ---------- */
+const API = 'https://creativecommons.tankerkoenig.de/json/list.php';
+const STORE = 'tankapp.v1';
+const RADII = [1,2,3,4,5,6,8,10,12,15,20,25];   // Tankerkönig erlaubt höchstens 25 km
+const FETCH_EVERY = 5*60*1000;   // Preise regulär alle 5 Minuten
+const FETCH_MIN   = 2*60*1000;   // bei schneller Fahrt frühestens nach 2 Minuten
+const MOVE_KM     = 4;           // … wenn seit dem letzten Abruf 4 km gefahren
+const MARGIN_KM   = 5;           // Abruf etwas größer als der Umkreis, damit die Liste unterwegs stimmt
+const MANUAL_MIN  = 60*1000;     // Taste „neu laden“ frühestens nach 1 Minute
+const STALE       = 10*60*1000;
+
+/* PACE-Tankstellen aus Svens Liste (Stand 27.11.2026): Straße + Hausnummer, Ort */
+const PACE = [
+  ['westtangente5','waiblingen'],['ruhrstr5','waiblingen'],['winnenderstr34','waiblingen'],['neckarstr46','waiblingen'],
+  ['schorndorferstr37','fellbach'],['hoehenstr12','fellbach'],['daimlerstr2','fellbach'],
+  ['hedelfingerstr17','stuttgart'],['arnoldstr45','stuttgart'],['rotweg15','stuttgart'],['ludwigsburgerstr15','stuttgart'],
+  ['schozacherstr51','stuttgart'],['siemensstr46','stuttgart'],['heilbronnerstr92','stuttgart'],['rotenwaldstr146','stuttgart'],
+  ['neckarstr60','remseck'],['waiblingerstr15','winnenden'],['schorndorferstr26','remshalden'],['alfredklingelestr10','remshalden']
+];
+
+/* ---------- Zustand ---------- */
+const DEF = {key:'',fuel:'diesel',radius:5,sort:'preis',litersDiesel:60,litersE10:42,detour:0.30,paceTol:1,club:true,clubCt:2,closed:false,wake:true,theme:'auto',paceOv:{}};
+let S = load();
+const T = {lock:null,pos:null,geoErr:null,stations:[],fetchedAt:0,tried:0,fetchPos:null,fetchRad:0,busy:false,err:'',open:null,wl:null,wakeNo:false};
+const $ = id => document.getElementById(id);
+
+function load(){
+  try{
+    const o = JSON.parse(localStorage.getItem(STORE)||'{}');
+    if(o.liters>0){ if(o.litersDiesel==null) o.litersDiesel=o.liters; if(o.litersE10==null) o.litersE10=o.liters; }   // alte Einstellung übernehmen
+    return Object.assign({},DEF,o,{paceOv:Object.assign({},o.paceOv)});
+  }
+  catch(e){ return Object.assign({},DEF,{paceOv:{}}); }
+}
+function save(){ try{ localStorage.setItem(STORE,JSON.stringify(S)); }catch(e){} }
+
+/* ---------- Sorte je Auto: kommt über die Adresse, z. B. tank-app.html#diesel oder tank-app.html#e10 ---------- */
+function urlFuel(){
+  let v=(location.hash||'').slice(1);
+  if(!v){ try{ v=new URLSearchParams(location.search).get('sorte')||''; }catch(e){} }
+  v=v.toLowerCase().replace(/[^a-z0-9]/g,'');
+  return v==='diesel' ? 'diesel' : (v==='e10'||v==='supere10') ? 'e10' : null;
+}
+function applyUrlFuel(){ T.lock=urlFuel(); if(T.lock) S.fuel=T.lock; }
+
+/* ---------- Hilfen ---------- */
+const esc = s => String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function norm(s){
+  return String(s||'').toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss')
+    .replace(/strasse/g,'str').replace(/[^a-z0-9]/g,'');
+}
+function km(a,b){
+  const R=6371, r=Math.PI/180, dLat=(b.lat-a.lat)*r, dLng=(b.lng-a.lng)*r;
+  const h=Math.sin(dLat/2)**2+Math.cos(a.lat*r)*Math.cos(b.lat*r)*Math.sin(dLng/2)**2;
+  return 2*R*Math.asin(Math.sqrt(h));
+}
+const cents = x => Math.round(x*100)/100;
+const eur = x => cents(x).toFixed(2).replace('.',',')+' €';
+const kmTxt = d => (d<10 ? d.toFixed(1).replace('.',',') : String(Math.round(d)))+' km';
+function priceHtml(p){ const s=p.toFixed(3); return esc(s.slice(0,-1).replace('.',','))+'<sup>'+s.slice(-1)+'</sup>'; }
+const clock = t => new Date(t).toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'});
+function title(s){ return (s.brand && s.brand.trim()) ? s.brand.trim() : (s.name||'Tankstelle'); }
+function addr(s){
+  const st=[s.street,s.houseNumber].filter(x=>x&&String(x).trim()).map(x=>String(x).trim()).join(' ');
+  return [st,(s.place||'').trim()].filter(Boolean).join(', ');
+}
+function isPace(s){
+  if (s.id in S.paceOv) return !!S.paceOv[s.id];
+  const k=norm((s.street||'')+(s.houseNumber||'')), p=norm(s.place);
+  return PACE.some(e=>e[0]===k && p.includes(e[1]));
+}
+const isShell = s => /shell/i.test((s.brand||'')+' '+(s.name||''));
+
+/* ---------- Rechnen ---------- */
+const litersNow = () => S.fuel==='diesel' ? S.litersDiesel : S.litersE10;   // Tankmenge des Autos, das gerade fährt
+function compute(){
+  if(!T.pos) return {rows:[],rec:null,cheap:null,pace:null};
+  const rows=[], L=litersNow();
+  for(const s of T.stations){
+    const price=s[S.fuel];
+    if(typeof price!=='number' || !(price>0)) continue;
+    const dist=km(T.pos,s);
+    if(dist>S.radius) continue;
+    if(!s.isOpen && !S.closed) continue;
+    const club = S.club && isShell(s);
+    const eff = club ? price - S.clubCt/100 : price;
+    rows.push({s,price,eff,club,dist,pace:isPace(s),open:!!s.isOpen,cost:eff*L + S.detour*dist});
+  }
+  const open=rows.filter(r=>r.open);
+  const byCost=(a,b)=>a.cost-b.cost||a.dist-b.dist;
+  const cheap=open.slice().sort(byCost)[0]||null;
+  const pace=open.filter(r=>r.pace).sort(byCost)[0]||null;
+  let rec=cheap;
+  if(cheap && pace && cents(pace.cost-cheap.cost)<=S.paceTol) rec=pace;
+  rows.sort(S.sort==='naehe' ? (a,b)=>a.dist-b.dist : (a,b)=>a.eff-b.eff||a.dist-b.dist);
+  for(const r of rows) r.extra = cheap ? cents(r.cost-cheap.cost) : 0;
+  return {rows,rec,cheap,pace};
+}
+
+/* ---------- Anzeige ---------- */
+function mapsUrl(s){ return 'https://www.google.com/maps/dir/?api=1&destination='+s.lat+','+s.lng+'&travelmode=driving'; }
+
+function render(){
+  document.documentElement.dataset.theme=S.theme;
+  renderStatus();
+  const hero=$('hero'), list=$('list'), ctl=$('ctl');
+  document.querySelectorAll('[data-fuel]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.fuel===S.fuel)));
+  document.querySelectorAll('[data-sort]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.sort===S.sort)));
+  $('radOut').textContent=S.radius+' km';
+  $('fuelSeg').hidden=!!T.lock; $('fuelFix').hidden=!T.lock;
+  if(T.lock) $('fuelFix').innerHTML=(T.lock==='diesel'?'Diesel':'Super E10')+'<small>vom Auto vorgegeben</small>';
+
+  if(!S.key){
+    ctl.hidden=true; list.hidden=true;
+    hero.innerHTML='<div class="note"><h2>Schlüssel fehlt</h2><p>Trage unten Deinen Tankerkönig-Schlüssel ein und tippe auf „Speichern“.</p></div>';
+    openSettings(true); return;
+  }
+  ctl.hidden=false;
+  if(T.geoErr && !T.pos){
+    list.hidden=true;
+    hero.innerHTML='<div class="note"><h2>Kein Standort</h2><p>'+esc(T.geoErr)+'</p></div>'; return;
+  }
+  if(!T.pos){ list.hidden=true; hero.innerHTML='<div class="note"><h2>Standort wird gesucht …</h2><p>Das dauert meist ein paar Sekunden.</p></div>'; return; }
+  if(T.err && !T.fetchedAt){ list.hidden=true; hero.innerHTML='<div class="note"><h2>Preise nicht geladen</h2><p>'+esc(T.err)+'</p></div>'; return; }
+  if(!T.fetchedAt){ list.hidden=true; hero.innerHTML='<div class="note"><h2>Preise werden geladen …</h2></div>'; return; }
+
+  const c=compute(), fuelName = S.fuel==='diesel'?'Diesel':'Super E10';
+  if(!c.rec){
+    hero.innerHTML='<div class="note"><h2>Keine offene Tankstelle</h2><p>Im Umkreis von '+S.radius+' km gibt es gerade keinen Preis für '+fuelName+'. Vergrößere den Umkreis.</p></div>';
+  }else{
+    const r=c.rec; let tag='Empfehlung · '+fuelName, why='';
+    if(r.pace){
+      tag+=' · PACE';
+      why = (r===c.cheap) ? 'Günstigste Tankstelle, mit PACE zahlbar.'
+          : 'Mit PACE zahlbar. Je Tankung '+eur(r.extra)+' teurer als die günstigste ('+esc(title(c.cheap.s))+', '+c.cheap.eff.toFixed(3).replace('.',',')+' €). Erlaubt: '+eur(S.paceTol)+'.';
+    }else{
+      why = c.pace ? 'Günstigste Tankstelle. Die beste PACE-Tankstelle ('+esc(title(c.pace.s))+') wäre je Tankung '+eur(c.pace.extra)+' teurer.'
+                   : 'Günstigste Tankstelle. Im Umkreis ist keine offene PACE-Tankstelle.';
+    }
+    why += ' Gerechnet mit '+String(litersNow()).replace('.',',')+' Litern.';
+    const sub = r.club ? 'Preis an der Säule. Mit ClubSmart −'+String(S.clubCt).replace('.',',')+' ct: '+r.eff.toFixed(3).replace('.',',')+' €.' : '';
+    hero.innerHTML='<div class="rec"><div class="tag">'+esc(tag)+'</div>'
+      +'<div class="name">'+esc(title(r.s))+'</div><div class="addr">'+esc(addr(r.s))+'</div>'
+      +'<div class="big"><div class="price">'+priceHtml(r.price)+'</div><div class="dist">'+kmTxt(r.dist)+'</div></div>'
+      +(sub?'<div class="sub">'+esc(sub)+'</div>':'')
+      +'<div class="why">'+why+'</div>'
+      +'<a class="go" href="'+esc(mapsUrl(r.s))+'" target="_blank" rel="noopener">Route starten</a></div>';
+  }
+  list.hidden=false;
+  if(!c.rows.length){ list.innerHTML='<li class="empty">Keine Tankstelle im Umkreis.</li>'; return; }
+  list.innerHTML=c.rows.map(r=>{
+    const id=r.s.id, open=T.open===id;
+    const badges=(r.pace?'<span class="badge pace">PACE</span>':'')+(r.club?'<span class="badge club">ClubSmart −'+esc(String(S.clubCt).replace('.',','))+' ct</span>':'');
+    const extra = !r.open ? 'geschlossen' : (r.extra>0 ? '+'+eur(r.extra) : 'günstigste');
+    return '<li><button type="button" class="row'+(c.rec&&r===c.rec?' isrec':'')+(r.open?'':' closed')+'" data-id="'+esc(id)+'" aria-expanded="'+open+'">'
+      +'<span class="t">'+esc(title(r.s))+'</span><span class="p">'+priceHtml(r.price)+'</span>'
+      +'<span class="a">'+badges+esc(addr(r.s))+'</span><span class="d">'+kmTxt(r.dist)+' · '+esc(extra)+'</span></button>'
+      +(open?'<div class="more"><a href="'+esc(mapsUrl(r.s))+'" target="_blank" rel="noopener">Route starten</a>'
+        +'<button type="button" data-pace="'+esc(id)+'">'+(r.pace?'PACE hier nicht möglich':'PACE hier möglich')+'</button></div>':'')
+      +'</li>';
+  }).join('');
+}
+
+function renderStatus(){
+  const g=$('stGps'), d=$('stData'), w=$('stWake');
+  if(T.pos) g.innerHTML='Standort: <b>±'+Math.round(T.pos.acc)+' m</b>';
+  else g.innerHTML = T.geoErr ? '<span class="warn">Kein Standort</span>' : 'Standort: wird gesucht …';
+  if(T.busy && !T.fetchedAt) d.textContent='Preise: werden geladen …';
+  else if(T.fetchedAt){
+    const age=Date.now()-T.fetchedAt, min=Math.floor(age/60000);
+    const txt='Preise von <b>'+clock(T.fetchedAt)+' Uhr</b>'+(min>=1?' (vor '+min+' Min.)':'');
+    d.innerHTML = (age>STALE||T.err) ? '<span class="warn">'+txt+(T.err?' · '+esc(T.err):' · veraltet')+'</span>' : txt;
+  } else d.textContent='';
+  w.innerHTML = !S.wake ? '' : (T.wl ? 'Bildschirm bleibt an' : (T.wakeNo ? '<span class="warn">Bildschirm kann ausgehen</span>' : ''));
+}
+
+/* ---------- Preise laden ---------- */
+function maybeFetch(force){
+  if(!S.key || !T.pos || T.busy || document.visibilityState!=='visible') return;
+  const now=Date.now(), since=now-T.tried;
+  const moved=T.fetchPos ? km(T.pos,T.fetchPos) : Infinity;
+  const wantRad=Math.min(25,S.radius+MARGIN_KM);
+  const need = !T.tried
+    || (force && since>=MANUAL_MIN)
+    || since>=FETCH_EVERY
+    || (moved>=MOVE_KM && since>=FETCH_MIN)
+    || (S.radius>T.fetchRad && since>=MANUAL_MIN);
+  if(!need) return;
+  T.busy=true; T.tried=now; renderStatus();
+  const p={lat:T.pos.lat,lng:T.pos.lng};
+  const url=API+'?lat='+p.lat.toFixed(4)+'&lng='+p.lng.toFixed(4)+'&rad='+wantRad+'&sort=dist&type=all&apikey='+encodeURIComponent(S.key);
+  fetch(url,{cache:'no-store'}).then(r=>{ if(!r.ok) throw new Error('Tankerkönig antwortet nicht (Fehler '+r.status+').'); return r.json(); })
+    .then(j=>{
+      if(!j.ok) throw new Error(/apikey/i.test(j.message||'') ? 'Der Schlüssel wird nicht angenommen. Bitte in den Einstellungen prüfen.' : 'Tankerkönig meldet: '+(j.message||'Fehler'));
+      T.stations=Array.isArray(j.stations)?j.stations:[]; T.fetchedAt=Date.now(); T.fetchPos=p; T.fetchRad=wantRad; T.err='';
+    })
+    .catch(e=>{ T.err = (e instanceof TypeError) ? 'Keine Verbindung zu Tankerkönig.' : e.message; })
+    .finally(()=>{ T.busy=false; render(); });
+}
+
+/* ---------- Standort ---------- */
+let watchId=null, lastDraw=0;
+function startGeo(){
+  if(!('geolocation' in navigator)){ T.geoErr='Dieser Browser kann keinen Standort liefern.'; render(); return; }
+  if(watchId!==null) return;
+  watchId=navigator.geolocation.watchPosition(p=>{
+    T.pos={lat:p.coords.latitude,lng:p.coords.longitude,acc:p.coords.accuracy}; T.geoErr=null;
+    maybeFetch();
+    const now=Date.now(); if(now-lastDraw>2000){ lastDraw=now; render(); }
+  },e=>{
+    T.geoErr = e.code===1
+      ? (window.isSecureContext ? 'Der Standort ist für diese Seite nicht erlaubt. In Chrome: Schloss neben der Adresse antippen, dann „Berechtigungen“, dann „Standort“ erlauben.'
+                                : 'Das Handy gibt den Standort nur auf einer https-Seite frei. Diese Seite ist keine.')
+      : 'Das Handy findet gerade keinen Standort. Ist GPS eingeschaltet?';
+    render();
+  },{enableHighAccuracy:true,maximumAge:10000,timeout:30000});
+}
+
+/* ---------- Bildschirm anlassen ---------- */
+async function wake(){
+  if(!S.wake){ if(T.wl){ try{ await T.wl.release(); }catch(e){} T.wl=null; } renderStatus(); return; }
+  if(T.wl || document.visibilityState!=='visible') return;
+  if(!('wakeLock' in navigator)){ T.wakeNo=true; renderStatus(); return; }
+  try{
+    T.wl=await navigator.wakeLock.request('screen'); T.wakeNo=false;
+    T.wl.addEventListener('release',()=>{ T.wl=null; renderStatus(); });
+  }catch(e){ T.wakeNo=true; }
+  renderStatus();
+}
+
+/* ---------- Bedienung ---------- */
+function openSettings(on){
+  const el=$('settings'); el.hidden=!on; $('btnSet').setAttribute('aria-expanded',String(on));
+  if(on) fillSettings();
+}
+function fillSettings(){
+  if(document.activeElement!==$('apiKey')) $('apiKey').value=S.key;
+  $('litersDiesel').value=S.litersDiesel; $('litersE10').value=S.litersE10; $('detour').value=S.detour; $('paceTol').value=S.paceTol;
+  $('club').checked=S.club; $('clubCt').value=S.clubCt; $('closed').checked=S.closed; $('wake').checked=S.wake; $('theme').value=S.theme;
+}
+function num(id,def,min,max){ const v=parseFloat(String($(id).value).replace(',','.')); return isFinite(v)?Math.min(max,Math.max(min,v)):def; }
+
+$('btnSet').addEventListener('click',()=>openSettings($('settings').hidden));
+$('btnShowKey').addEventListener('click',()=>{ const i=$('apiKey'), show=i.type==='password'; i.type=show?'text':'password'; $('btnShowKey').textContent=show?'Verbergen':'Zeigen'; });
+$('btnSave').addEventListener('click',()=>{
+  const oldKey=S.key;
+  S.key=$('apiKey').value.trim();
+  S.litersDiesel=num('litersDiesel',DEF.litersDiesel,5,150); S.litersE10=num('litersE10',DEF.litersE10,5,150); S.detour=num('detour',DEF.detour,0,2); S.paceTol=num('paceTol',DEF.paceTol,0,20);
+  S.club=$('club').checked; S.clubCt=num('clubCt',DEF.clubCt,0,20); S.closed=$('closed').checked; S.wake=$('wake').checked; S.theme=$('theme').value;
+  save();
+  if(S.key!==oldKey){ T.tried=0; T.fetchedAt=0; T.err=''; T.stations=[]; }
+  $('apiKey').type='password'; $('btnShowKey').textContent='Zeigen';
+  if(S.key) openSettings(false);
+  wake(); startGeo(); maybeFetch(); render();
+  window.scrollTo({top:0});
+});
+$('btnReload').addEventListener('click',()=>{ maybeFetch(true); render(); });
+document.querySelectorAll('[data-fuel]').forEach(b=>b.addEventListener('click',()=>{ if(T.lock) return; S.fuel=b.dataset.fuel; save(); render(); }));
+document.querySelectorAll('[data-sort]').forEach(b=>b.addEventListener('click',()=>{ S.sort=b.dataset.sort; save(); render(); }));
+function stepRadius(dir){
+  let i=RADII.indexOf(S.radius); if(i<0) i=RADII.findIndex(r=>r>=S.radius);
+  i=Math.min(RADII.length-1,Math.max(0,i+dir)); S.radius=RADII[i]; save(); maybeFetch(); render();
+}
+$('radMinus').addEventListener('click',()=>stepRadius(-1));
+$('radPlus').addEventListener('click',()=>stepRadius(1));
+$('list').addEventListener('click',e=>{
+  const pb=e.target.closest('[data-pace]');
+  if(pb){ const id=pb.dataset.pace, s=T.stations.find(x=>x.id===id); if(s){ S.paceOv[id]=!isPace(s); save(); render(); } return; }
+  const row=e.target.closest('.row'); if(row){ T.open = T.open===row.dataset.id ? null : row.dataset.id; render(); }
+});
+document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible'){ wake(); maybeFetch(); render(); } });
+document.addEventListener('click',()=>{ if(S.wake && !T.wl) wake(); });   // erst nach dem Tippen, damit sich beim Tippen nichts verschiebt
+setInterval(()=>{ maybeFetch(); renderStatus(); },15000);
+
+window.addEventListener('hashchange',()=>{ applyUrlFuel(); render(); });
+
+/* ---------- Start ---------- */
+applyUrlFuel();
+render();
+if(S.key){ startGeo(); wake(); }
+</script>
+</body>
+</html>
