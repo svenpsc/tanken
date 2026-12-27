@@ -77,7 +77,16 @@ button{cursor:pointer}
 .rec .big{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-top:6px}
 .rec .price{font-size:clamp(64px,21vw,120px);font-weight:800;line-height:.95;letter-spacing:-.02em}
 .rec .price sup{font-size:.45em;vertical-align:top;position:relative;top:.12em;margin-left:.04em}
-.rec .dist{font-size:clamp(26px,8vw,40px);font-weight:700;white-space:nowrap;padding-bottom:.12em}
+/* Feld mit der Entfernung: Farbe nach der Entfernung (Svens Wahl vom 27.12.2026, Muster 2). Grenzen: S.distG, S.distY, S.distO.
+   Die Schrift ist etwas kleiner als vorher (7,4 statt 8 Prozent der Breite), damit das Feld neben dem Preis Platz hat. */
+.rec .dist{font-size:clamp(21px,7.4vw,40px);font-weight:700;white-space:nowrap;border-radius:14px;padding:.12em .3em .14em;margin-bottom:.1em}
+@media (max-width:340px){ .rec .dist{font-size:21px} }
+.rec .dist.d1{background:#3DDC84;color:#04241A}
+.rec .dist.d2{background:#FFD21F;color:#1F1A00}
+.rec .dist.d3{background:#FF9A2E;color:#231000}
+.rec .dist.d4{background:#D32F2F;color:#FFFFFF}
+:root[data-theme="dark"] .rec .dist.d1{background:#0B5D3B;color:#FFFFFF}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .rec .dist.d1{background:#0B5D3B;color:#FFFFFF} }
 .rec .why{font-size:16px;margin-top:8px}
 .rec .sub{font-size:15px;opacity:.92}
 .rec a.go{display:inline-block;margin-top:12px;background:var(--accent-ink);color:var(--accent);
@@ -270,9 +279,15 @@ footer .ki{margin-left:auto;text-align:right}
     <div class="f"><label for="club">Shell: ClubSmart-Rabatt einrechnen</label><input id="club" type="checkbox"></div>
     <div class="f"><label for="clubCt">ClubSmart-Rabatt in Cent je Liter</label><input id="clubCt" type="number" min="0" max="20" step="0.5"></div>
     <div class="f"><label for="closed">Geschlossene Tankstellen zeigen</label><input id="closed" type="checkbox"></div>
-    <div class="f"><label for="spdWide">Umkreis 10 km ab diesem Tempo (km/h)</label><input id="spdWide" type="number" min="30" max="200" step="5"></div>
+    <div class="f"><label for="spdWide">Größerer Umkreis ab diesem Tempo (km/h)</label><input id="spdWide" type="number" min="30" max="200" step="5"></div>
+    <div class="f"><label for="wideKm">Umkreis bei diesem Tempo (km)</label><input id="wideKm" type="number" min="10" max="20" step="1">
+      <small>Erlaubt sind 10 bis 20 km. Tankerkönig sucht höchstens 25 km weit. Über 15 km können bei schneller Fahrt am Rand zeitweise Tankstellen fehlen, bis die App wieder Preise holt.</small></div>
     <div class="f"><label for="spdAhead">Nur Tankstellen in Fahrtrichtung ab diesem Tempo (km/h)</label><input id="spdAhead" type="number" min="30" max="200" step="5">
       <small>Erlaubt sind 30 bis 200 km/h. Beide Regeln schalten erst um, wenn das Tempo 10 Sekunden lang darüber oder darunter liegt. Ein größerer eigener Umkreis bleibt.</small></div>
+    <div class="f"><label for="distG">Entfernung grün bis (km)</label><input id="distG" type="number" min="0.1" max="25" step="0.1"></div>
+    <div class="f"><label for="distY">Entfernung gelb bis (km)</label><input id="distY" type="number" min="0.1" max="25" step="0.1"></div>
+    <div class="f"><label for="distO">Entfernung orange bis (km)</label><input id="distO" type="number" min="0.1" max="25" step="0.1">
+      <small>Färbt das Feld mit der Entfernung in der großen Kachel. Darüber ist es rot. Gemessen wird die Luftlinie. Die App ordnet die drei Werte von klein nach groß.</small></div>
     <div class="f"><label for="wake">Bildschirm anlassen</label><input id="wake" type="checkbox"></div>
     <div class="f"><label for="theme">Darstellung</label>
       <select id="theme"><option value="auto">Wie das Handy</option><option value="light">Hell</option><option value="dark">Dunkel</option></select></div>
@@ -333,10 +348,12 @@ const FETCH_EVERY = 5*60*1000;   // Preise von selbst frühestens alle 5 Minuten
 const FETCH_JITTER= 20*1000;     // dazu bis zu 20 Sekunden Zufall, damit Abrufe nicht auf runde Zeiten fallen
 const MARGIN_KM   = 5;           // Abruf etwas größer als der Umkreis, damit die Liste unterwegs stimmt
 /* Tempo-Schwellen stehen in den Einstellungen (S.spdWide, S.spdAhead; Svens Wunsch vom 26.12.2026).
-   Voreingestellt: ab 80 km/h Umkreis 10 km, ab 100 km/h nur Tankstellen in Fahrtrichtung. */
+   Voreingestellt: ab 80 km/h Umkreis 10 km, ab 100 km/h nur Tankstellen in Fahrtrichtung.
+   Seit 27.12.2026 ist auch der Umkreis bei schneller Fahrt einstellbar (S.wideKm, 10 bis 20 km; Svens Wahl). */
 const SPD_MIN=30, SPD_MAX=200;
 const SPD_HOLD=10*1000;            // Tempo muss 10 Sekunden über oder unter der Schwelle liegen, sonst springt die Liste
-const WIDE_KM=10;
+const WIDE_MIN=10, WIDE_MAX=20;     // erlaubter Umkreis bei schneller Fahrt in km
+const DIST_MIN=0.1, DIST_MAX=25;   // erlaubte Farbgrenzen der Entfernung in km
 const MANUAL_MIN  = 60*1000;     // Taste „neu laden“ frühestens nach 1 Minute
 const STALE       = 10*60*1000;
 
@@ -350,7 +367,7 @@ const PACE = [
 ];
 
 /* ---------- Zustand ---------- */
-const DEF = {key:'',fuel:'diesel',radius:5,sort:'preis',litersDiesel:60,litersE10:42,detour:0.30,paceTol:1,club:true,clubCt:2,closed:false,wake:true,theme:'auto',border:true,borderSec:20,anthem:true,info:true,hist:false,pace:true,spdWide:80,spdAhead:100,paceOv:{}};
+const DEF = {key:'',fuel:'diesel',radius:5,sort:'preis',litersDiesel:60,litersE10:42,detour:0.30,paceTol:1,club:true,clubCt:2,closed:false,wake:true,theme:'auto',border:true,borderSec:20,anthem:true,info:true,hist:false,pace:true,spdWide:80,spdAhead:100,wideKm:10,distG:1,distY:3,distO:5,paceOv:{}};
 let S = load();
 const T = {lock:null,pos:null,geoErr:null,stations:[],fetchedAt:0,tried:0,fetchPos:null,fetchRad:0,busy:false,err:'',open:null,wl:null,wakeNo:false};
 const $ = id => document.getElementById(id);
@@ -362,11 +379,24 @@ function load(){
     const r=Object.assign({},DEF,o,{paceOv:Object.assign({},o.paceOv)});
     for(const k of ['spdWide','spdAhead']){ const v=Math.round(Number(r[k])); r[k] = (v>=SPD_MIN && v<=SPD_MAX) ? v : DEF[k]; }
     r.pace = r.pace!==false; r.hist = r.hist===true;
+    { const v=Math.round(Number(r.wideKm)); r.wideKm = (v>=WIDE_MIN && v<=WIDE_MAX) ? v : DEF.wideKm; }
+    distFix(r);
     return r;
   }
   catch(e){ return Object.assign({},DEF,{paceOv:{}}); }
 }
 function save(){ try{ localStorage.setItem(STORE,JSON.stringify(S)); }catch(e){} }
+/* Farbgrenzen der Entfernung: drei Zahlen in km, von klein nach groß. Ungültige Werte fallen auf 1, 3 und 5 km zurück. */
+function distFix(r){
+  const v=[r.distG,r.distY,r.distO].map(Number);
+  if(v.every(x=>isFinite(x) && x>=DIST_MIN && x<=DIST_MAX)){ v.sort((a,b)=>a-b); r.distG=v[0]; r.distY=v[1]; r.distO=v[2]; }
+  else { r.distG=DEF.distG; r.distY=DEF.distY; r.distO=DEF.distO; }
+}
+/* Farbstufe für die angezeigte Entfernung. Verglichen wird die gerundete Zahl, die auch auf dem Bildschirm steht. */
+function distClass(d){
+  const x = d<10 ? Math.round(d*10)/10 : Math.round(d);
+  return x<=S.distG ? 'd1' : x<=S.distY ? 'd2' : x<=S.distO ? 'd3' : 'd4';
+}
 
 /* ---------- Sorte je Auto: kommt über die Adresse, z. B. tank-app.html#diesel oder tank-app.html#e10 ---------- */
 function urlFuel(){
@@ -434,7 +464,7 @@ const isShell = s => /shell/i.test((s.brand||'')+' '+(s.name||''));
 
 /* ---------- Rechnen ---------- */
 const litersNow = () => S.fuel==='diesel' ? S.litersDiesel : S.litersE10;   // Tankmenge des Autos, das gerade fährt
-const radiusNow = () => T.f80 ? Math.max(S.radius,WIDE_KM) : S.radius;
+const radiusNow = () => T.f80 ? Math.max(S.radius,S.wideKm) : S.radius;
 function bearing(a,b){            // Richtung von a nach b in Grad (0 = Norden)
   const r=Math.PI/180, y=Math.sin((b.lng-a.lng)*r)*Math.cos(b.lat*r);
   const x=Math.cos(a.lat*r)*Math.sin(b.lat*r)-Math.sin(a.lat*r)*Math.cos(b.lat*r)*Math.cos((b.lng-a.lng)*r);
@@ -536,14 +566,18 @@ function render(){
       +(place?'<div class="band"><span class="l">Tanken in</span><div class="place">'+esc(place)+'</div></div>':'')
       +'<div class="tag">'+esc(tag)+'</div>'
       +'<div class="name">'+esc(title(r.s))+'</div><div class="addr">'+esc(place?(street(r.s)||addr(r.s)):addr(r.s))+'</div>'
-      +'<div class="big"><div class="price">'+priceHtml(r.price)+'</div><div class="dist">'+kmTxt(r.dist)+'</div></div>'
+      +'<div class="big"><div class="price">'+priceHtml(r.price)+'</div><div class="dist '+distClass(r.dist)+'">'+kmTxt(r.dist)+'</div></div>'
       +(sub?'<div class="sub">'+esc(sub)+'</div>':'')
       +'<div class="why">'+why+'</div>'
       +'<a class="go" href="'+esc(mapsUrl(r.s))+'" target="_blank" rel="noopener">Route starten</a></div>';
   }
   list.hidden=false;
   if(!c.rows.length){ list.innerHTML='<li class="empty">Keine Tankstelle im Umkreis.</li>'; return; }
-  list.innerHTML=c.rows.map(r=>{
+  /* Bei „Preis“ steht die Empfehlung nur oben in der großen Kachel, nicht noch einmal in der Liste (Svens Wunsch vom 27.12.2026).
+     Bei „Nähe“ bleibt sie in der Liste. */
+  const shown = (S.sort!=='naehe' && c.rec) ? c.rows.filter(r=>r!==c.rec) : c.rows;
+  if(!shown.length){ list.innerHTML='<li class="empty">Keine weitere Tankstelle im Umkreis.</li>'; return; }
+  list.innerHTML=shown.map(r=>{
     const id=r.s.id, open=T.open===id;
     const badges=(r.pace?'<span class="badge pace">PACE</span>':(r.maybe?'<span class="badge pacem">PACE möglich</span>':''))+(r.club?'<span class="badge club">ClubSmart −'+esc(String(S.clubCt).replace('.',','))+' ct</span>':'');
     const extra = !r.open ? 'geschlossen' : (r.extra>0 ? '+'+eur(r.extra) : 'günstigste');
@@ -580,7 +614,7 @@ function maybeFetch(force){
   /* Bei schneller Fahrt holt die App einen größeren Umkreis: so weit, wie das Auto in 5 Minuten kommt.
      Dann stimmt die Liste bis zum nächsten Abruf, ohne öfter abzurufen. */
   const reach=(T.spd||0)*FETCH_EVERY/1e6;
-  const base=((T.spd||0)*3.6>=S.spdWide-20) ? Math.max(S.radius,WIDE_KM) : radiusNow();      // 20 km/h unter der Schwelle schon für den 10-km-Umkreis vorsorgen
+  const base=((T.spd||0)*3.6>=S.spdWide-20) ? Math.max(S.radius,S.wideKm) : radiusNow();      // 20 km/h unter der Schwelle schon für den größeren Umkreis vorsorgen
   const wantRad=Math.min(25,Math.ceil(base+Math.max(MARGIN_KM,reach+1)));
   const need = !T.tried
     || (force && since>=MANUAL_MIN)
@@ -1003,6 +1037,7 @@ function fillSettings(){
   $('litersDiesel').value=S.litersDiesel; $('litersE10').value=S.litersE10; $('detour').value=S.detour; $('paceTol').value=S.paceTol;
   $('club').checked=S.club; $('clubCt').value=S.clubCt; $('closed').checked=S.closed; $('wake').checked=S.wake; $('theme').value=S.theme;
   $('pace').checked=S.pace; $('spdWide').value=S.spdWide; $('spdAhead').value=S.spdAhead; $('hist').checked=S.hist;
+  $('wideKm').value=S.wideKm; $('distG').value=S.distG; $('distY').value=S.distY; $('distO').value=S.distO;
   $('border').checked=S.border; $('borderSec').value=S.borderSec; $('anthem').checked=S.anthem; $('info').checked=S.info; fillDemo();
 }
 function num(id,def,min,max){ const v=parseFloat(String($(id).value).replace(',','.')); return isFinite(v)?Math.min(max,Math.max(min,v)):def; }
@@ -1016,6 +1051,8 @@ $('btnSave').addEventListener('click',()=>{
   S.club=$('club').checked; S.clubCt=num('clubCt',DEF.clubCt,0,20); S.closed=$('closed').checked; S.wake=$('wake').checked; S.theme=$('theme').value;
   S.hist=$('hist').checked; G.hT=0;
   S.pace=$('pace').checked; S.spdWide=Math.round(num('spdWide',DEF.spdWide,SPD_MIN,SPD_MAX)); S.spdAhead=Math.round(num('spdAhead',DEF.spdAhead,SPD_MIN,SPD_MAX));
+  S.wideKm=Math.round(num('wideKm',DEF.wideKm,WIDE_MIN,WIDE_MAX));
+  S.distG=Math.round(num('distG',DEF.distG,DIST_MIN,DIST_MAX)*10)/10; S.distY=Math.round(num('distY',DEF.distY,DIST_MIN,DIST_MAX)*10)/10; S.distO=Math.round(num('distO',DEF.distO,DIST_MIN,DIST_MAX)*10)/10; distFix(S);
   S.border=$('border').checked; S.borderSec=Math.round(num('borderSec',DEF.borderSec,5,60)); S.anthem=$('anthem').checked; S.info=$('info').checked;
   save();
   if(S.key!==oldKey){ T.tried=0; T.fetchedAt=0; T.err=''; T.stations=[]; }
