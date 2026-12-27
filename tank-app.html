@@ -39,7 +39,8 @@ button{cursor:pointer}
 /* Kopfzeile: links der Kraftstoff, rechts die Tasten (Svens Wunsch vom 27.12.2026; das Tempo steht jetzt im Kreis, siehe .spdc) */
 .status .bar{flex-basis:100%;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 10px}
 .status .fuel{display:flex;min-width:0}
-.status .fix{color:var(--ink);min-height:44px;padding:0 12px;font-size:17px;white-space:nowrap}
+/* Die Zeile entfällt, wenn sie leer ist: mit Auto steht dort nur noch „Ton an“, solange der Ton nicht freigeschaltet ist (Svens Wahl vom 27.12.2026) */
+.status .bar[hidden]{display:none}
 /* Tempo im weißen Kreis: klein in der Kachel, groß ohne Empfehlung. Ohne GPS: Wort „GPS“ im roten Ring mit Schrägstrich (Svens Wahl vom 27.12.2026) */
 .spdc{flex:none;box-sizing:border-box;position:relative;width:86px;height:86px;border-radius:50%;background:#FFFFFF;color:#0E1726;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;box-shadow:0 1px 4px rgba(0,0,0,.25)}
 .spdc b{font-size:38px;font-weight:800;letter-spacing:-.02em;color:#0E1726}
@@ -48,11 +49,11 @@ button{cursor:pointer}
 .spdc.nogps{border:9px solid #D32F2F;box-shadow:none}
 .spdc.nogps b{font-size:22px;letter-spacing:.04em}
 .spdc.nogps::after{content:"";position:absolute;left:0;right:0;top:50%;height:5px;margin-top:-2.5px;background:#D32F2F;transform:rotate(45deg)}
-.solo{display:flex;flex-direction:column;align-items:center;gap:14px;padding:18px 0 8px}
-.solo .spdc{width:250px;height:250px;border:3px solid var(--line);box-shadow:0 2px 10px rgba(0,0,0,.25)}
-.solo .spdc b{font-size:124px}
-.solo .spdc.n3 b{font-size:100px}
-.solo .spdc small{font-size:24px;margin-top:4px}
+.solo{--d:clamp(150px,31vh,250px);display:flex;flex-direction:column;align-items:center;gap:12px;padding:14px 0 8px}
+.solo .spdc{width:var(--d);height:var(--d);border:3px solid var(--line);box-shadow:0 2px 10px rgba(0,0,0,.25)}
+.solo .spdc b{font-size:calc(var(--d)*.496)}
+.solo .spdc.n3 b{font-size:calc(var(--d)*.4)}
+.solo .spdc small{font-size:calc(var(--d)*.096);margin-top:4px}
 .solo .spdc.nogps{width:150px;height:150px;border:15px solid #D32F2F;box-shadow:none}
 .solo .spdc.nogps b{font-size:40px}
 .solo .spdc.nogps::after{height:9px;margin-top:-4.5px}
@@ -62,7 +63,8 @@ button{cursor:pointer}
 .ctl .hint{flex-basis:100%;font-size:14px;color:var(--muted)}
 .ctl .hint[hidden]{display:none}
 .rad output small{display:block;font-size:11px;font-weight:600;color:var(--muted);line-height:1.1}
-.status .gear{min-width:48px;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-size:15px;padding:0 12px}
+/* „Einstellungen“ steht unten neben „Preis / Nähe“ (Svens Wunsch vom 27.12.2026) */
+.ctl .gear{min-width:48px;min-height:52px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font-size:15px;padding:0 14px}
 
 /* Empfehlung */
 .rec{background:var(--accent);color:var(--accent-ink);border-radius:18px;padding:14px 16px 16px}
@@ -109,6 +111,14 @@ button{cursor:pointer}
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .rec .dist.d1{background:#0B5D3B;color:#FFFFFF} }
 .rec .why{font-size:16px;margin-top:8px}
 .rec .sub{font-size:15px;opacity:.92}
+/* Umkreis in der Kachel, rechts neben „Route starten“; ohne Empfehlung unter dem großen Kreis (Svens Wunsch vom 27.12.2026) */
+.rec .act{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:12px}
+.rec .act a.go{margin-top:0;padding:12px 14px;white-space:nowrap}
+.rec .rad{background:rgba(0,0,0,.22)}
+.rec .rad button{color:var(--ink);min-width:42px}
+.rec .rad output{min-width:56px;font-size:17px;white-space:nowrap}
+.rec .rad output small{color:inherit;opacity:.85}
+.solo .rad{margin-top:2px}
 .rec a.go{display:inline-block;margin-top:12px;background:var(--accent-ink);color:var(--accent);
   font-weight:700;text-decoration:none;border-radius:12px;padding:12px 18px;min-height:48px}
 .note{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;font-size:17px}
@@ -220,17 +230,18 @@ footer .ki{margin-left:auto;text-align:right}
   .rec .spdc.nogps{border-width:7px}
   .rec .spdc.nogps b{font-size:15px}
   .rec .spdc.nogps::after{height:4px;margin-top:-2px}
-  .solo{padding:4px 0;gap:8px}
-  .solo .spdc{width:clamp(120px,50vh,230px);height:clamp(120px,50vh,230px)}
-  .solo .spdc b{font-size:clamp(56px,24vh,112px)}
-  .solo .spdc.n3 b{font-size:clamp(46px,19vh,92px)}
-  .solo .spdc small{font-size:clamp(14px,5vh,22px)}
+  .solo{--d:clamp(120px,46vh,230px);padding:4px 0;gap:8px}
   .solo .spdc.nogps{width:clamp(100px,36vh,150px);height:clamp(100px,36vh,150px);border-width:12px}
   .solo .spdc.nogps b{font-size:clamp(24px,9vh,38px)}
   .solo .spdc.nogps::after{height:7px;margin-top:-3.5px}
   .solo p{font-size:15px}
   .rec .why,.rec .sub{display:none}
   .rec a.go{margin-top:8px;padding:9px 16px;min-height:44px}
+  .rec .act{margin-top:8px;gap:8px}
+  .rec .act a.go{margin-top:0;padding:9px 12px}
+  .rec .rad{padding:3px}
+  .rec .rad button{min-height:38px;min-width:40px}
+  .solo .rad button{min-height:38px}
   .note{padding:12px;font-size:16px}
 }
 @media (orientation:landscape) and (max-height:520px){
@@ -255,9 +266,8 @@ footer .ki{margin-left:auto;text-align:right}
     <span id="stData"></span>
     <span id="stWake"></span>
     <span id="stReg"></span>
-    <span class="bar">
+    <span class="bar" id="bar">
       <span class="fuel">
-        <span class="fix" id="fuelFix" hidden></span>
         <span class="seg" id="fuelSeg" role="group" aria-label="Kraftstoff">
           <button type="button" data-fuel="diesel">Diesel</button>
           <button type="button" data-fuel="e10">Super E10</button>
@@ -265,7 +275,6 @@ footer .ki{margin-left:auto;text-align:right}
       </span>
       <span class="tools">
         <button class="snd" id="btnSound" type="button" hidden>Ton an</button>
-        <button class="gear" id="btnSet" type="button" aria-expanded="false" aria-controls="settings">Einstellungen</button>
       </span>
     </span>
   </div>
@@ -280,12 +289,8 @@ footer .ki{margin-left:auto;text-align:right}
   <section id="hero" aria-live="polite"></section>
 
   <div class="ctl" id="ctl" hidden>
-    <div class="rad" role="group" aria-label="Umkreis">
-      <button type="button" id="radMinus" aria-label="Umkreis kleiner">−</button>
-      <output id="radOut">5 km</output>
-      <button type="button" id="radPlus" aria-label="Umkreis größer">+</button>
-    </div>
-    <div class="seg" role="group" aria-label="Sortierung">
+    <button class="gear" id="btnSet" type="button" aria-expanded="false" aria-controls="settings">Einstellungen</button>
+    <div class="seg" id="sortSeg" role="group" aria-label="Sortierung">
       <button type="button" data-sort="preis">Preis</button>
       <button type="button" data-sort="naehe">Nähe</button>
     </div>
@@ -530,8 +535,18 @@ function spdNow(){
 const spdCls = v => 'spdc'+(v===null?' nogps':(v.length>2?' n3':''));
 const spdIn  = v => v===null ? '<b>GPS</b>' : '<b>'+v+'</b><small>km/h</small>';
 const spdLab = v => v===null ? 'Kein GPS' : 'Tempo '+v+' km/h';
-function spdHtml(){ const v=spdNow(); return '<div class="'+spdCls(v)+'" data-v="'+(v===null?'x':v)+'" role="img" aria-live="off" aria-label="'+spdLab(v)+'">'+spdIn(v)+'</div>'; }
-function soloHtml(head,text){ return '<div class="solo">'+spdHtml()+'<p><b>'+head+'</b>'+(text?'<br>'+text:'')+'</p></div>'; }
+function spdHtml(){ return '<div class="spdc" data-v="" role="img" aria-live="off" aria-label=""></div>'; }      // Inhalt setzt renderSpeed()
+/* Umkreis-Tasten: stehen im Hauptfeld (in der Kachel oder unter dem großen Kreis). Die Tasten wirken über $('hero') (siehe „Bedienung“). */
+function radHtml(){
+  const rn=radiusNow();
+  return '<div class="rad" role="group" aria-label="Umkreis"><button type="button" data-rad="-1" aria-label="Umkreis kleiner">−</button>'
+    +'<output id="radOut">'+rn+' km'+(rn!==S.radius?'<small>von selbst</small>':'')+'</output>'
+    +'<button type="button" data-rad="1" aria-label="Umkreis größer">+</button></div>';
+}
+function soloHtml(head,text){ return '<div class="solo">'+spdHtml()+'<p><b>'+head+'</b>'+(text?'<br>'+text:'')+'</p>'+radHtml()+'</div>'; }
+/* Hauptfeld nur neu zeichnen, wenn sich der Inhalt ändert. So geht kein Tippen verloren, während die App neu zeichnet. Das Tempo füllt renderSpeed(). */
+function setHero(html){ const hero=$('hero'); if(T.heroH!==html){ T.heroH=html; hero.innerHTML=html; } renderSpeed(); }
+function barVis(){ $('bar').hidden = $('fuelSeg').hidden && $('btnSound').hidden; }
 function renderSpeed(){
   const v=spdNow(), key=(v===null?'x':v);
   document.querySelectorAll('.spdc').forEach(el=>{
@@ -573,31 +588,30 @@ function render(){
   const hero=$('hero'), list=$('list'), ctl=$('ctl');
   document.querySelectorAll('[data-fuel]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.fuel===S.fuel)));
   document.querySelectorAll('[data-sort]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.sort===S.sort)));
-  const rn=radiusNow(); $('radOut').innerHTML = rn+' km'+(rn!==S.radius?'<small>von selbst</small>':'');
+  const rn=radiusNow();
   const hint=$('ctlHint'), ht = aheadOn() ? 'Über '+S.spdAhead+' km/h: nur Tankstellen in Fahrtrichtung'+(rn!==S.radius?', Umkreis '+rn+' km':'')+'.' : (rn!==S.radius ? 'Über '+S.spdWide+' km/h: Umkreis '+rn+' km statt '+S.radius+' km.' : '');
   hint.textContent=ht; hint.hidden=!ht;
-  $('fuelSeg').hidden=!!T.lock; $('fuelFix').hidden=!T.lock;
-  if(T.lock) $('fuelFix').textContent=(T.lock==='diesel'?'Diesel':'Super E10');
+  $('fuelSeg').hidden=!!T.lock; barVis();        // mit Auto gibt es nichts umzuschalten: das Feld entfällt (Svens Wunsch vom 27.12.2026)
 
   if(!S.key){
-    ctl.hidden=true; list.hidden=true;
-    hero.innerHTML='<div class="note"><h2>Schlüssel fehlt</h2><p>Trage unten Deinen Tankerkönig-Schlüssel ein und tippe auf „Speichern“.</p></div>';
+    ctl.hidden=false; $('sortSeg').hidden=true; hint.hidden=true; list.hidden=true;      // „Einstellungen“ bleibt erreichbar
+    setHero('<div class="note"><h2>Schlüssel fehlt</h2><p>Trage unten Deinen Tankerkönig-Schlüssel ein und tippe auf „Speichern“.</p></div>');
     openSettings(true); return;
   }
-  ctl.hidden=false;
+  ctl.hidden=false; $('sortSeg').hidden=false;
   if(T.geoErr && !T.pos){
     list.hidden=true;
-    hero.innerHTML=soloHtml('Kein Standort',esc(T.geoErr)); return;
+    setHero(soloHtml('Kein Standort',esc(T.geoErr))); return;
   }
-  if(!T.pos){ list.hidden=true; hero.innerHTML=soloHtml('Standort wird gesucht …','Das dauert meist ein paar Sekunden.'); return; }
-  if(T.err && !T.fetchedAt){ list.hidden=true; hero.innerHTML=soloHtml('Preise nicht geladen',esc(T.err)); return; }
-  if(!T.fetchedAt){ list.hidden=true; hero.innerHTML=soloHtml('Preise werden geladen …',''); return; }
+  if(!T.pos){ list.hidden=true; setHero(soloHtml('Standort wird gesucht …','Das dauert meist ein paar Sekunden.')); return; }
+  if(T.err && !T.fetchedAt){ list.hidden=true; setHero(soloHtml('Preise nicht geladen',esc(T.err))); return; }
+  if(!T.fetchedAt){ list.hidden=true; setHero(soloHtml('Preise werden geladen …','')); return; }
 
   const c=compute(), fuelName = S.fuel==='diesel'?'Diesel':'Super E10';
   if(!c.rec && G.cur && G.cur.st!=='DE'){
-    hero.innerHTML=soloHtml('Keine Preise im Ausland','Du bist in '+esc(stateName(G.cur.st))+'. Tankerkönig liefert nur Preise für Deutschland.');
+    setHero(soloHtml('Keine Preise im Ausland','Du bist in '+esc(stateName(G.cur.st))+'. Tankerkönig liefert nur Preise für Deutschland.'));
   }else if(!c.rec){
-    hero.innerHTML=soloHtml('Keine offene Tankstelle','Im Umkreis von '+radiusNow()+' km gibt es '+(aheadOn()?'in Fahrtrichtung ':'')+'gerade keinen Preis für '+fuelName+'.'+(aheadOn()?'':' Vergrößere den Umkreis.'));
+    setHero(soloHtml('Keine offene Tankstelle','Im Umkreis von '+radiusNow()+' km gibt es '+(aheadOn()?'in Fahrtrichtung ':'')+'gerade keinen Preis für '+fuelName+'.'+(aheadOn()?'':' Vergrößere den Umkreis.')));
   }else{
     const r=c.rec; let tag='Empfehlung · '+fuelName, why='';
     if(r.pace){
@@ -612,14 +626,14 @@ function render(){
     why += ' Gerechnet mit '+String(litersNow()).replace('.',',')+' Litern.';
     const sub = r.club ? 'Preis an der Säule. Mit ClubSmart −'+String(S.clubCt).replace('.',',')+' ct: '+r.eff.toFixed(3).replace('.',',')+' €.' : '';
     const place=placeName(r.s.place);
-    hero.innerHTML='<div class="rec'+(place?' hasPlace':'')+'">'
+    setHero('<div class="rec'+(place?' hasPlace':'')+'">'
       +(place?'<div class="band"><span class="l">Tanken in</span><div class="place">'+esc(place)+'</div></div>':'')
       +'<div class="hd"><div class="tx"><div class="tag">'+esc(tag)+'</div>'
       +'<div class="name">'+esc(title(r.s))+'</div><div class="addr">'+esc(place?(street(r.s)||addr(r.s)):addr(r.s))+'</div></div>'+spdHtml()+'</div>'
       +'<div class="big"><div class="price">'+priceHtml(r.price)+'</div><div class="dist '+distClass(r.dist)+'">'+kmTxt(r.dist)+'</div></div>'
       +(sub?'<div class="sub">'+esc(sub)+'</div>':'')
       +'<div class="why">'+why+'</div>'
-      +'<a class="go" href="'+esc(mapsUrl(r.s))+'" target="_blank" rel="noopener">Route starten</a></div>';
+      +'<div class="act"><a class="go" href="'+esc(mapsUrl(r.s))+'" target="_blank" rel="noopener">Route starten</a>'+radHtml()+'</div></div>');
   }
   /* Ohne Tankstelle steht der Grund schon unter dem großen Kreis; die Liste zeigt dann keinen zweiten Hinweis. */
   if(!c.rows.length){ list.hidden=true; list.innerHTML=''; return; }
@@ -655,7 +669,7 @@ function renderStatus(){
   const rg=$('stReg'), wantSound=S.border && S.anthem;
   rg.textContent = (wantSound && A.ok) ? 'Ton bereit' : '';
   renderOrt(); renderSpeed();
-  $('btnSound').hidden = !(wantSound && !A.ok);
+  $('btnSound').hidden = !(wantSound && !A.ok); barVis();
 }
 
 /* ---------- Preise laden ---------- */
@@ -1119,8 +1133,7 @@ function stepRadius(dir){
   let i=RADII.indexOf(S.radius); if(i<0) i=RADII.findIndex(r=>r>=S.radius);
   i=Math.min(RADII.length-1,Math.max(0,i+dir)); S.radius=RADII[i]; save(); maybeFetch(); render();
 }
-$('radMinus').addEventListener('click',()=>stepRadius(-1));
-$('radPlus').addEventListener('click',()=>stepRadius(1));
+$('hero').addEventListener('click',e=>{ const b=e.target.closest('[data-rad]'); if(b) stepRadius(Number(b.dataset.rad)); });
 $('list').addEventListener('click',e=>{
   const pb=e.target.closest('[data-pace]');
   if(pb){ const id=pb.dataset.pace, v=pb.dataset.v; if(v==='reset') delete S.paceOv[id]; else S.paceOv[id]=(v==='yes'); save(); render(); return; }
