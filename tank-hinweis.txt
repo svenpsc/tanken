@@ -8,3 +8,5 @@
 # Der Text ist vom ersten bis zum letzten Tag zu sehen, beide Tage zählen ganz.
 # Achtung: Diese Datei ist öffentlich. Bitte nichts Privates hineinschreiben.
 
+29.12.2026 - 30.12.2026 Testnachricht
+
