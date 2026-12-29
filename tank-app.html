@@ -2,7 +2,7 @@
 <html lang="de" data-theme="auto">
 <head>
 <meta charset="utf-8">
-<meta name="fassung" content="2026-12-28 19:19">
+<meta name="fassung" content="2026-12-29 13:36">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0F1C2B">
 <title>Tank-App</title>
@@ -308,6 +308,26 @@ footer details span{display:block;margin:0 0 9px}
   .share > .qr{grid-column:1;grid-row:1 / span 6;align-self:center;width:min(240px,78vh)}
   .hintc b{font-size:18px}
 }
+
+/* Fassung vom 29.12.2026: gesetzliche Änderungen beim Sprit */
+.lawline{display:flex;align-items:center;gap:8px;margin:0 0 12px;padding:8px 12px;border:1.5px solid var(--warn,#F2B33D);border-radius:12px;background:var(--card);font-size:15px;font-weight:700;min-height:44px;cursor:pointer}
+.lawline .d{flex:none;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--warn,#F2B33D)}
+.lawline .t{flex:1;min-width:0}
+.lawline .n{flex:none;font-size:12.5px;color:var(--muted)}
+.lawline .a{flex:none;color:var(--muted);font-size:20px}
+.lawline.done{border-color:var(--line)} .lawline.done .d{color:var(--muted)}
+@keyframes lawbl{0%,100%{opacity:1}50%{opacity:.18}}
+.bl{animation:lawbl 1.4s ease-in-out infinite}
+.laws{position:fixed;inset:0;z-index:60;background:var(--bg);color:var(--ink);padding:16px 16px 20px;overflow:auto}
+.laws h2{margin:0 0 4px;font-size:21px}.laws .lead{margin:0 0 12px;font-size:13.5px;color:var(--muted)}
+.laws .it{border:1.5px solid var(--warn,#F2B33D);border-radius:14px;background:var(--card);padding:10px 12px;margin:0 0 9px;max-width:640px}
+.laws .it .d{display:block;font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--warn,#F2B33D)}
+.laws .it.done{border-color:var(--line)} .laws .it.done .d{color:var(--muted)}
+.laws .it b{display:block;font-size:17.5px;line-height:1.2;margin:1px 0 3px}
+.laws .it p{margin:0;font-size:14px;line-height:1.3;color:var(--muted)}
+.laws .it .w{display:inline-block;margin-top:5px;font-size:12.5px;font-weight:700;border-radius:8px;padding:2px 8px;background:rgba(242,179,61,.16);color:var(--ink)}
+.laws .none{font-size:15px;margin:0 0 12px}
+.laws .foot{font-size:12.5px;color:var(--muted);margin:8px 0 10px;max-width:640px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -342,6 +362,8 @@ footer details span{display:block;margin:0 0 9px}
     <div class="lim" id="ortLim" hidden></div>
     <span class="i" id="ortInfo" hidden>Info</span>
   </div>
+
+  <div class="lawline" id="law" hidden role="button" tabindex="0"></div>
 
   <div class="hintc" id="hint" hidden></div>
 
@@ -408,6 +430,11 @@ footer details span{display:block;margin:0 0 9px}
       <small>Erlaubt sind 30 bis 300 Minuten. 0 schaltet den Hinweis aus. Eine Pause sind 15 Minuten Stillstand oder 15 Minuten ohne die App. Danach zählt die App neu. Sie zählt nur, solange sie zu sehen ist.</small></div>
     <div class="f"><label for="full">Vollbild</label><input id="full" type="checkbox">
       <small>Der erste Tipp nach dem Start schaltet auf Vollbild. Die App zeigt dann oben die Uhrzeit. Zurück geht es mit der Zurück-Geste des Handys. Danach bringt die Taste „Vollbild“ es wieder.</small></div>
+    <div class="f"><label for="law_">Hinweis auf gesetzliche Änderungen</label><input id="law_" type="checkbox">
+      <small>Zeigt beschlossene Regeln, die den Preis an der Zapfsäule ändern, ab 14 Tagen vor dem Stichtag und bis 7 Tage danach. Kommendes blinkt, Umgesetztes nicht. Stand der Liste: 29.12.2026. Ohne Gewähr.</small></div>
+    <p class="sharerow"><button class="btn ghost" id="btnLaw" type="button">Was sich beim Sprit ändert</button></p>
+    <div class="f"><label for="ping">Ping beim Wechsel des Landkreises</label><input id="ping" type="checkbox">
+      <small>Ein kurzer Ton, wenn der Name des neuen Kreises blinkt. Braucht „Ton an“ und „Grenzen anzeigen“. An Landes- und Staatsgrenzen bleibt er still.</small></div>
     <div class="f demo"><label for="demoSel">Grenz-Anzeige testen</label>
       <div class="demorow"><select id="demoSel"></select><button class="btn ghost" id="btnDemo" type="button">Zeigen</button></div></div>
     <div class="acts">
@@ -428,6 +455,8 @@ footer details span{display:block;margin:0 0 9px}
       <span>Maut und Tempolimits: nach ADAC und ÖAMTC, gelesen am 25.12.2026. Ohne Gewähr. Es gilt das Schild vor Ort.</span>
       <span>Feiertage: nach der Übersicht des DGB, gelesen am 28.12.2026. Ohne Gewähr. Einzelne Feiertage gelten nur in Teilen eines Landes.</span>
       <span>QR-Code: qrcode-generator von Kazuhiko Arase (MIT-Lizenz). „QR Code“ ist eine eingetragene Marke von DENSO WAVE INCORPORATED.</span>
+      <span>Gesetzliche Änderungen: nach Bundesregierung, Bundestag und Bundes-Immissionsschutzgesetz § 37a, gelesen am 29.12.2026. Ohne Gewähr.</span>
+      <span>Ping: eigener Ton für diese App.</span>
     </details>
     <span id="fass"></span>
     <span class="ki">Idee und Konzept: Sven-Patrick Schmid</span>
@@ -450,6 +479,8 @@ footer details span{display:block;margin:0 0 9px}
   <div class="x">Tippen schließt die Anzeige</div>
   <div class="bar" id="ovBar"></div>
 </div>
+
+<div class="laws" id="laws" hidden role="dialog" aria-label="Was sich beim Sprit ändert"></div>
 
 <div class="share" id="share" hidden role="dialog" aria-label="Tank-App teilen">
   <h2>Tank-App teilen</h2>
@@ -2802,7 +2833,7 @@ const PACE = [
 ];
 
 /* ---------- Zustand ---------- */
-const DEF = {key:'',fuel:'diesel',radius:5,sort:'preis',litersDiesel:60,litersE10:42,detour:0.30,paceTol:1,club:true,clubCt:2,closed:false,wake:true,theme:'auto',border:true,borderSec:20,anthem:true,info:true,hist:false,pace:true,spdWide:80,spdAhead:100,wideKm:10,distG:1,distY:3,distO:5,ahead:true,aheadKm:10,pauseMin:120,full:false,paceOv:{}};
+const DEF = {key:'',fuel:'diesel',radius:5,sort:'preis',litersDiesel:60,litersE10:42,detour:0.30,paceTol:1,club:true,clubCt:2,closed:false,wake:true,theme:'auto',border:true,borderSec:20,anthem:true,info:true,hist:false,pace:true,spdWide:80,spdAhead:100,wideKm:10,distG:1,distY:3,distO:5,ahead:true,aheadKm:10,pauseMin:120,full:false,law:true,ping:true,paceOv:{}};
 let S = load();
 const T = {lock:null,pos:null,geoErr:null,stations:[],fetchedAt:0,tried:0,fetchPos:null,fetchRad:0,busy:false,err:'',open:null,wl:null,wakeNo:false};
 const $ = id => document.getElementById(id);
@@ -2816,7 +2847,7 @@ function load(){
     r.pace = r.pace!==false; r.hist = r.hist===true;
     { const v=Math.round(Number(r.wideKm)); r.wideKm = (v>=WIDE_MIN && v<=WIDE_MAX) ? v : DEF.wideKm; }
     distFix(r);
-    r.ahead = r.ahead!==false; r.full = r.full===true;
+    r.ahead = r.ahead!==false; r.full = r.full===true; r.law = r.law!==false; r.ping = r.ping!==false;
     { const v=Math.round(Number(r.aheadKm)); r.aheadKm = (v>=AHEAD_MIN && v<=AHEAD_MAX) ? v : DEF.aheadKm; }
     { const v=Math.round(Number(r.pauseMin)); r.pauseMin = (v===0 || (v>=PAUSE_MIN && v<=PAUSE_MAX)) ? v : DEF.pauseMin; }
     return r;
@@ -3062,10 +3093,10 @@ function renderStatus(){
     d.innerHTML = (age>STALE||T.err) ? '<span class="warn">'+txt+(T.err?' · '+esc(T.err):' · veraltet')+'</span>' : txt;
   } else d.textContent='';
   w.innerHTML = !S.wake ? '' : (T.wl ? 'Bildschirm bleibt an' : (T.wakeNo ? '<span class="warn">Bildschirm kann ausgehen</span>' : ''));
-  const rg=$('stReg'), wantSound=S.border && S.anthem;
+  const rg=$('stReg'), wantSound=S.border && (S.anthem || S.ping);
   rg.textContent = (wantSound && A.ok) ? 'Ton bereit' : '';
   const fs=isFull(), ck=$('stClock'); ck.hidden=!fs; if(fs) ck.textContent=clock(Date.now())+' Uhr';      // im Vollbild fehlt die Uhr des Handys
-  renderOrt(); renderGv(); renderHint(); renderSpeed();
+  renderOrt(); renderGv(); renderLaw(); renderHint(); renderSpeed();
   $('btnFull').hidden = !(S.full && FS.can && !fs);
   $('btnSound').hidden = !(wantSound && !A.ok); barVis();
 }
@@ -3113,6 +3144,7 @@ function startGeo(){
     T.pos=np; T.posT=t0; T.geoErr=null;
     const modeChanged=speedMode(t0); renderSpeed();
     checkRegion(); checkKreis(); checkHist(); checkAhead(); pauseTick();
+    if(G.pingWant){ G.pingWant=false; if($('ov').hidden && !G.cand && !(histOn() && G.hcand)) ping(); }     // still, wenn eine große Anzeige läuft oder gleich kommt (Land, Staat, alte Grenze)
     maybeFetch();
     const now=Date.now(); if(modeChanged || now-lastDraw>2000){ lastDraw=now; render(); }
   },e=>{
@@ -3342,7 +3374,7 @@ function checkKreis(){
   const fits = G.kreis && G.kreis.id.slice(0,2)===G.cur.land;        // der bisherige Kreis passt noch zum Land
   if(!fits || G.kCand===k.id){                                       // sonst erst beim zweiten Mal wechseln
     const old=G.kreis; G.kreis=k; G.kCand=''; renderOrt();
-    if(old && old.id!==k.id) blinkKreis();                           // neuer Kreis: Name blinkt 5 Sekunden (nicht beim Start)
+    if(old && old.id!==k.id){ G.pingWant=true; blinkKreis(); }          // neuer Kreis: Ping und Name blinkt 5 Sekunden (nicht beim Start)
   } else G.kCand=k.id;
 }
 /* Neuer Kreis: der Name blinkt 5 Sekunden, einmal je Sekunde. Läuft gerade die große Grenz-Anzeige, beginnt das Blinken danach. */
@@ -3711,6 +3743,65 @@ $('btnShSend').addEventListener('click',async()=>{
   catch(e){ msg.textContent='Bitte die Adresse von Hand kopieren.'; }
 });
 
+/* ---------- Gesetzliche Änderungen beim Sprit (Svens Wahl vom 29.12.2026) ---------- */
+/* Nur beschlossene Regeln, die den Preis an der Zapfsäule ändern. Stand 29.12.2026, gelesen bei Bundesregierung, Bundestag
+   und im Bundes-Immissionsschutzgesetz § 37a. Die Liste steht fest in der App; neue Beschlüsse brauchen eine neue Fassung.
+   d: Tag, ab dem die Regel gilt. mon: der Tag ist amtlich nur als Monat genannt. t/p: Text vorher, td/pd: Text danach. */
+const LAWS=[
+  {d:[2027,1,1], t:'Steuersenkung endet', td:'Steuersenkung beendet', w:'teurer',
+   p:'Die befristete Senkung der Energiesteuer läuft am 31.12.2026 aus. Danach gelten wieder die normalen Sätze: 14,04 Cent je Liter mehr, mit Umsatzsteuer etwa 17 Cent.',
+   pd:'Die befristete Senkung der Energiesteuer ist ausgelaufen. Es gelten wieder die normalen Sätze: 14,04 Cent je Liter mehr, mit Umsatzsteuer etwa 17 Cent.'},
+  {d:[2027,1,1], t:'Mehr Klimaschutz im Sprit', w:'eher teurer, nur geschätzt',
+   p:'Die Treibhausgas-Quote steigt von 12 auf 17,5 Prozent. Eine amtliche Zahl zur Wirkung auf den Preis gibt es nicht.',
+   pd:'Die Treibhausgas-Quote ist von 12 auf 17,5 Prozent gestiegen. Eine amtliche Zahl zur Wirkung auf den Preis gibt es nicht.'},
+  {d:[2027,1,1], mon:true, t:'12-Uhr-Regel fällt weg', td:'12-Uhr-Regel weggefallen', w:'Preise können öfter am Tag steigen',
+   p:'Bisher durften Tankstellen die Preise nur um 12 Uhr erhöhen. Das gilt dann nicht mehr.',
+   pd:'Bisher durften Tankstellen die Preise nur um 12 Uhr erhöhen. Das gilt nicht mehr.'},
+  {d:[2027,1,6], t:'Höchstpreis für Sprit', w:'soll Preisspitzen begrenzen',
+   p:'Der Staat legt an Werktagen einen Höchstpreis für Benzin und Diesel fest. An Autobahnen liegt er höher. Die Regel gilt zunächst bis Ende April 2027.',
+   pd:'Der Staat legt an Werktagen einen Höchstpreis für Benzin und Diesel fest. An Autobahnen liegt er höher. Die Regel gilt zunächst bis Ende April 2027.'}
+];
+const LAW_STAND='29.12.2026', LAW_VOR=14, LAW_NACH=7, LAW_WEG=30, TAG=86400000;
+const MONATE=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
+function lawList(now){
+  return LAWS.map(o=>{ const t0=new Date(o.d[0],o.d[1]-1,o.d[2]).getTime(), fut=now<t0;
+    return {o,t0,fut,days:fut?Math.ceil((t0-now)/TAG):0,show:now<t0+LAW_WEG*TAG}; });
+}
+function lawPick(now){                 // Zeile: die nächste kommende Regel (bis 14 Tage vorher), sonst die jüngste umgesetzte (bis 7 Tage danach)
+  const L=lawList(now);
+  let c=L.filter(x=>x.fut && x.days<=LAW_VOR).sort((a,b)=>a.t0-b.t0);
+  if(!c.length) c=L.filter(x=>!x.fut && now<x.t0+LAW_NACH*TAG).sort((a,b)=>b.t0-a.t0);
+  if(!c.length) return null;
+  return {x:c[0],more:c.filter(x=>x.t0===c[0].t0).length-1};
+}
+const LW={key:''};
+function renderLaw(){
+  const el=$('law'), p=S.law ? lawPick(Date.now()) : null; let k='';
+  if(p) k=(p.x.fut?'f':'d')+'|'+p.x.o.t+'|'+p.more;
+  if(LW.key===k) return; LW.key=k;
+  el.hidden=!p; el.textContent=''; if(!p) return;
+  const o=p.x.o, fut=p.x.fut, mk=(c,t)=>{ const s=document.createElement('span'); s.className=c; s.textContent=t; el.appendChild(s); };
+  el.classList.toggle('done',!fut);
+  mk('d'+(fut?' bl':''),(fut?'Ab ':'Seit ')+o.d[2]+'.'+o.d[1]+'.'); mk('t'+(fut?' bl':''),fut?o.t:(o.td||o.t));
+  if(p.more>0) mk('n','+'+p.more); mk('a','›');
+}
+function lawOpen(){
+  const el=$('laws'), now=Date.now(), L=lawList(now).filter(x=>x.show);
+  const dat=o=>o.mon ? MONATE[o.d[1]-1]+' '+o.d[0] : ('0'+o.d[2]).slice(-2)+'.'+('0'+o.d[1]).slice(-2)+'.'+o.d[0];
+  let h='<h2>Was sich beim Sprit ändert</h2><p class="lead">Nur beschlossene Regeln, die den Preis an der Zapfsäule ändern. Stand '+LAW_STAND+'. Ohne Gewähr.</p>';
+  if(!L.length) h+='<p class="none">Zurzeit steht in dieser Liste keine Änderung.</p>';
+  L.forEach(x=>{ const o=x.o, f=x.fut;
+    h+='<div class="it'+(f?'':' done')+'"><span class="d'+(f?' bl':'')+'">'+(f?'Ab ':'Seit ')+esc(dat(o))+(f?' · '+(x.days===1?'morgen':'in '+x.days+' Tagen'):'')+'</span>'
+      +'<b'+(f?' class="bl"':'')+'>'+esc(f?o.t:(o.td||o.t))+'</b><p>'+esc(f?o.p:(o.pd||o.p))+'</p><span class="w">Wirkung: '+esc(o.w)+'</span></div>'; });
+  h+='<p class="foot">Quellen: Bundesregierung, Bundestag, Bundes-Immissionsschutzgesetz § 37a. Die Liste steht fest in der App. Neue Beschlüsse kommen mit einer neuen Fassung.</p>'
+    +'<div class="acts"><button class="btn ghost" id="btnLawClose" type="button">Schließen</button></div>';
+  el.innerHTML=h; el.hidden=false; el.scrollTop=0;
+}
+$('law').addEventListener('click',lawOpen);
+$('law').addEventListener('keydown',e=>{ if(e.key==='Enter' || e.key===' '){ e.preventDefault(); lawOpen(); } });
+$('btnLaw').addEventListener('click',lawOpen);
+$('laws').addEventListener('click',e=>{ if(e.target.closest('#btnLawClose')) $('laws').hidden=true; });
+
 /* ---------- Ton ---------- */
 /* Der Browser spielt Ton erst nach einem Tippen. „Ton an“ schaltet ein Abspiel-Element frei, das die App dann wiederverwendet. */
 const A={el:null,ok:false,stopT:null,fadeT:null,run:0};
@@ -3745,6 +3836,14 @@ function playSound(urls,sec,failText){
   };
   el.volume=1; el.src=urls[0]; start();
 }
+/* Ping beim Kreiswechsel (Svens Wahl vom 29.12.2026, Muster B). Er nutzt das freigeschaltete Abspiel-Element.
+   Läuft gerade eine Hymne oder ein Lied, bleibt er still. */
+const PING='data:audio/mpeg;base64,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qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq//twxG2DwAABpAAAACAAADSAAAAEqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqpMQU1FMy4xMDCqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqv/7csRtA8AAAaQAAAAgAAA0gAAABKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqTEFNRTMuMTAwqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq//twxG2DwAABpAAAACAAADSAAAAEqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqpMQU1FMy4xMDCqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqv/7csRtA8AAAaQAAAAgAAA0gAAABKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqTEFNRTMuMTAwqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq//twxG2DwAABpAAAACAAADSAAAAEqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqg==';
+function ping(){
+  if(!S.ping || !A.ok || A.run) return;
+  const el=audioEl(); el.onerror=null; el.onplaying=null;
+  try{ el.volume=1; el.src=PING; const p=el.play(); if(p && p.catch) p.catch(()=>{}); }catch(e){}
+}
 $('btnSound').addEventListener('click',soundOn);
 
 /* ---------- Test der Anzeige in den Einstellungen ---------- */
@@ -3774,7 +3873,7 @@ function fillSettings(){
   $('pace').checked=S.pace; $('spdWide').value=S.spdWide; $('spdAhead').value=S.spdAhead; $('hist').checked=S.hist;
   $('wideKm').value=S.wideKm; $('distG').value=S.distG; $('distY').value=S.distY; $('distO').value=S.distO;
   $('border').checked=S.border; $('borderSec').value=S.borderSec; $('anthem').checked=S.anthem; $('info').checked=S.info; fillDemo();
-  $('ahead').checked=S.ahead; $('aheadKm').value=S.aheadKm; $('pauseMin').value=S.pauseMin; $('full').checked=S.full; $('full').closest('.f').hidden=!FS.can;
+  $('ahead').checked=S.ahead; $('aheadKm').value=S.aheadKm; $('pauseMin').value=S.pauseMin; $('full').checked=S.full; $('full').closest('.f').hidden=!FS.can; $('law_').checked=S.law; $('ping').checked=S.ping;
 }
 function num(id,def,min,max){ const v=parseFloat(String($(id).value).replace(',','.')); return isFinite(v)?Math.min(max,Math.max(min,v)):def; }
 
@@ -3790,7 +3889,7 @@ $('btnSave').addEventListener('click',()=>{
   S.wideKm=Math.round(num('wideKm',DEF.wideKm,WIDE_MIN,WIDE_MAX));
   S.distG=Math.round(num('distG',DEF.distG,DIST_MIN,DIST_MAX)*10)/10; S.distY=Math.round(num('distY',DEF.distY,DIST_MIN,DIST_MAX)*10)/10; S.distO=Math.round(num('distO',DEF.distO,DIST_MIN,DIST_MAX)*10)/10; distFix(S);
   S.border=$('border').checked; S.borderSec=Math.round(num('borderSec',DEF.borderSec,5,60)); S.anthem=$('anthem').checked; S.info=$('info').checked;
-  S.ahead=$('ahead').checked; S.aheadKm=Math.round(num('aheadKm',DEF.aheadKm,AHEAD_MIN,AHEAD_MAX)); S.full=$('full').checked;
+  S.ahead=$('ahead').checked; S.aheadKm=Math.round(num('aheadKm',DEF.aheadKm,AHEAD_MIN,AHEAD_MAX)); S.full=$('full').checked; S.law=$('law_').checked; S.ping=$('ping').checked;
   { const v=Math.round(num('pauseMin',DEF.pauseMin,0,PAUSE_MAX)); S.pauseMin = (v>0 && v<PAUSE_MIN) ? PAUSE_MIN : v; }
   AH.t=0; if(!S.full) FS.tried=false;
   save();
@@ -3814,7 +3913,7 @@ $('list').addEventListener('click',e=>{
   const row=e.target.closest('.row'); if(row){ T.open = T.open===row.dataset.id ? null : row.dataset.id; render(); }
 });
 document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible'){ wake(); maybeFetch(); render(); } });
-document.addEventListener('click',()=>{ if(S.wake && !T.wl) wake(); if(S.border && S.anthem && !A.ok) soundOn(); if(S.full && !FS.tried) goFull(); });   // erst nach dem Tippen, damit sich beim Tippen nichts verschiebt
+document.addEventListener('click',()=>{ if(S.wake && !T.wl) wake(); if(S.border && (S.anthem || S.ping) && !A.ok) soundOn(); if(S.full && !FS.tried) goFull(); });   // erst nach dem Tippen, damit sich beim Tippen nichts verschiebt
 setInterval(()=>{ pauseTick(); maybeFetch(); renderStatus(); },15000);
 setTimeout(verCheck,8000); setInterval(verCheck,60*60*1000);
 setInterval(renderSpeed,2000);      // ohne neue Messung wechselt der Kreis nach 8 Sekunden auf das Zeichen „kein GPS“
