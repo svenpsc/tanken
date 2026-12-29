@@ -1,0 +1,369 @@
+{
+  "format": 1,
+  "stand": "2026-12-29",
+
+  "gesetze": {
+    "stand": "2026-12-29",
+    "quelle": "Bundesregierung, Bundestag und Bundes-Immissionsschutzgesetz § 37a",
+    "liste": [
+      {
+        "ab": "2027-01-01",
+        "titel": "Steuersenkung endet",
+        "titel_danach": "Steuersenkung beendet",
+        "wirkung": "teurer",
+        "text": "Die befristete Senkung der Energiesteuer läuft am 31.12.2026 aus. Danach gelten wieder die normalen Sätze: 14,04 Cent je Liter mehr, mit Umsatzsteuer etwa 17 Cent.",
+        "text_danach": "Die befristete Senkung der Energiesteuer ist ausgelaufen. Es gelten wieder die normalen Sätze: 14,04 Cent je Liter mehr, mit Umsatzsteuer etwa 17 Cent."
+      },
+      {
+        "ab": "2027-01-01",
+        "titel": "Mehr Klimaschutz im Sprit",
+        "wirkung": "eher teurer, nur geschätzt",
+        "text": "Die Treibhausgas-Quote steigt von 12 auf 17,5 Prozent. Eine amtliche Zahl zur Wirkung auf den Preis gibt es nicht.",
+        "text_danach": "Die Treibhausgas-Quote ist von 12 auf 17,5 Prozent gestiegen. Eine amtliche Zahl zur Wirkung auf den Preis gibt es nicht."
+      },
+      {
+        "ab": "2027-01-01",
+        "nur_monat": true,
+        "titel": "12-Uhr-Regel fällt weg",
+        "titel_danach": "12-Uhr-Regel weggefallen",
+        "wirkung": "Preise können öfter am Tag steigen",
+        "text": "Bisher durften Tankstellen die Preise nur um 12 Uhr erhöhen. Das gilt dann nicht mehr.",
+        "text_danach": "Bisher durften Tankstellen die Preise nur um 12 Uhr erhöhen. Das gilt nicht mehr."
+      },
+      {
+        "ab": "2027-01-06",
+        "titel": "Höchstpreis für Sprit",
+        "wirkung": "soll Preisspitzen begrenzen",
+        "text": "Der Staat legt an Werktagen einen Höchstpreis für Benzin und Diesel fest. An Autobahnen liegt er höher. Die Regel gilt zunächst bis Ende April 2027.",
+        "text_danach": "Der Staat legt an Werktagen einen Höchstpreis für Benzin und Diesel fest. An Autobahnen liegt er höher. Die Regel gilt zunächst bis Ende April 2027."
+      }
+    ]
+  },
+
+  "maut_tempo": {
+    "stand": "2026-12-25",
+    "quelle": "ADAC und ÖAMTC",
+    "staaten": {
+      "AD": {
+        "tempo": {"ort": 50, "land": 90, "schnellstrasse": null, "autobahn": null},
+        "hinweis": "Keine Autobahn.",
+        "maut": "Keine Maut, keine Vignette. Envalira-Tunnel kostet Gebühr.",
+        "tempo_quelle": ["ADAC", "2026-02"],
+        "maut_quelle": ["ÖAMTC", "2026-12"]
+      },
+      "AL": {
+        "tempo": {"ort": 40, "land": 80, "schnellstrasse": 90, "autobahn": 110},
+        "maut": "Maut nur auf einzelnen Strecken: A1 Morinë–Milot, A1 Thumanë–Kashar, Llogara-Tunnel.",
+        "tempo_quelle": ["ADAC", "2026-04"],
+        "maut_quelle": ["ADAC", "2025-09"]
+      },
+      "AT": {
+        "tempo": {"ort": 50, "land": 100, "schnellstrasse": 100, "autobahn": 130},
+        "hinweis": "22–5 Uhr Tempo 110 auf A10, A12, A13 und A14.",
+        "maut": "Vignette für Autobahnen und Schnellstraßen. Dazu Sondermaut auf einzelnen Strecken.",
+        "tempo_quelle": ["ADAC", "2026-05"],
+        "maut_quelle": ["ADAC", "2026-10"]
+      },
+      "BA": {
+        "tempo": {"ort": 50, "land": 80, "schnellstrasse": 100, "autobahn": 130},
+        "maut": "Streckenmaut auf mehreren Autobahnabschnitten. Keine Vignette.",
+        "tempo_quelle": ["ADAC", "2026-04"],
+        "maut_quelle": ["ADAC", "2026-12"]
+      },
+      "BE": {
+        "tempo": {"ort": 50, "land": 70, "schnellstrasse": 120, "autobahn": 120},
+        "hinweis": "Region Brüssel innerorts 30. Wallonie außerorts 90.",
+        "maut": "Pkw fahren mautfrei, bis auf den Liefkenshoektunnel. Autobahnmaut ab Mai 2027 geplant.",
+        "tempo_quelle": ["ADAC", "2026-04"],
+        "maut_quelle": ["ADAC", "2026-12"]
+      },
+      "BG": {
+        "tempo": {"ort": 50, "land": 90, "schnellstrasse": 120, "autobahn": 130},
+        "hinweis": "Einige Autobahnen 140, dann beschildert.",
+        "maut": "Digitale Vignette für die mautpflichtigen Straßen. Donaubrücken kosten extra.",
+        "tempo_quelle": ["ADAC", "2026-09"],
+        "maut_quelle": ["ADAC", "2026-03"]
+      },
+      "BY": {
+        "tempo": {"ort": null, "land": null, "schnellstrasse": null, "autobahn": null},
+        "maut": "Vignette für Autobahnen und Schnellstraßen (laut ADAC-Übersicht).",
+        "maut_quelle": ["ADAC", "2026-12"]
+      },
+      "CH": {
+        "tempo": {"ort": 50, "land": 80, "schnellstrasse": 100, "autobahn": 120},
+        "maut": "Vignette für Autobahnen. Es gibt nur die Jahresvignette. Einzelne Tunnel kosten extra.",
+        "tempo_quelle": ["ADAC", "2026-04"],
+        "maut_quelle": ["ADAC", "2026-10"]
+      },
+      "CY": {
+        "tempo": {"ort": 50, "land": 65, "schnellstrasse": 80, "autobahn": 100},
+        "hinweis": "ÖAMTC nennt außerorts 80.",
+        "maut": "Keine Maut.",
+        "tempo_quelle": ["ADAC", "2025-03"],
+        "maut_quelle": ["ÖAMTC", "2026-12"]
+      },
+      "CZ": {
+        "tempo": {"ort": 50, "land": 90, "schnellstrasse": 110, "autobahn": 130},
+        "hinweis": "Einzelne Strecken 150, dann beschildert.",
+        "maut": "E-Vignette für Autobahnen und Schnellstraßen.",
+        "tempo_quelle": ["ADAC", "2026-05"],
+        "maut_quelle": ["ADAC", "2026-08"]
+      },
+      "DE": {
+        "tempo": {"ort": 50, "land": 100, "schnellstrasse": 100, "autobahn": 130},
+        "autobahn_text": "Autobahn · Richtwert",
+        "hinweis": "Autobahn: Richtgeschwindigkeit 130.",
+        "maut": "Keine allgemeine Pkw-Maut. Nur einzelne Strecken und Tunnel.",
+        "tempo_quelle": ["ADAC", "2026-04"],
+        "maut_quelle": ["ADAC", "2025-09"]
+      },
+      "DK": {
+        "tempo": {"ort": 50, "land": 80, "schnellstrasse": 80, "autobahn": 130},
+        "maut": "Keine Maut, keine Vignette. Nur die Brücken Großer Belt und Öresund kosten.",
+        "tempo_quelle": ["ADAC", "2026-04"],
+        "maut_quelle": ["ADAC", "2026-07"]
+      },
+      "EE": {
+        "tempo": {"ort": 50, "land": 90, "schnellstrasse": 90, "autobahn": null},
+        "hinweis": "Schnellstraßen im Sommer 110 oder nach Schild.",
+        "maut": "Keine Maut für Pkw.",
+        "tempo_quelle": ["ADAC", "2026-02"],
+        "maut_quelle": ["ADAC", "2026-12"]
+      },
+      "ES": {
+        "tempo": {"ort": 30, "land": 90, "schnellstrasse": 100, "autobahn": 120},
+        "hinweis": "Im Ort 30 bei einer Spur je Richtung, 50 bei zwei oder mehr.",
+        "maut": "Streckenmaut auf einem Teil der Autobahnen. Keine Vignette.",
+        "tempo_quelle": ["ADAC", "2026-04"],
+        "maut_quelle": ["ADAC", "2026-12"]
+      },
+      "FI": {
+        "tempo": {"ort": 50, "land": 100, "schnellstrasse": null, "autobahn": 120},
+        "hinweis": "Oktober bis März örtlich 20 km/h weniger. ÖAMTC nennt außerorts 80.",
+        "maut": "Keine Maut.",
+        "tempo_quelle": ["ADAC", "2026-02"],
+        "maut_quelle": ["ÖAMTC", "2026-12"]
+      },
+      "FR": {
+        "tempo": {"ort": 50, "land": 80, "schnellstrasse": 110, "autobahn": 130},
+        "hinweis": "Bei Regen: Autobahn 110, Schnellstraße 100.",
+        "maut": "Streckenmaut auf fast allen Autobahnen.",
+        "tempo_quelle": ["ADAC", "2026-09"],
+        "maut_quelle": ["ADAC", "2026-10"]
+      },
+      "GB": {
+        "tempo": {"ort": 48, "land": 96, "schnellstrasse": 112, "autobahn": 112},
+        "hinweis": "Schilder in Meilen: 30, 60 und 70 mph.",
+        "maut": "Maut nur auf einzelnen Autobahnabschnitten, Brücken und Tunneln. City-Maut zum Beispiel in London.",
+        "tempo_quelle": ["ADAC", "2026-04"],
+        "maut_quelle": ["ADAC", "2026-10"]
+      },
+      "GR": {
+        "tempo": {"ort": 30, "land": 90, "schnellstrasse": null, "autobahn": 130},
+        "hinweis": "Innerorts sofern nicht anders beschildert. Außerorts je nach Schild auch 110.",
+        "maut": "Streckenmaut auf den meisten Autobahnen, dazu Brücken und Tunnel. Keine Vignette.",
+        "tempo_quelle": ["ADAC", "2026-09"],
+        "maut_quelle": ["ADAC", "2025-11"]
+      },
+      "HR": {
+        "tempo": {"ort": 50, "land": 90, "schnellstrasse": 110, "autobahn": 130},
+        "maut": "Streckenmaut an Mautstationen. Keine Vignette.",
+        "tempo_quelle": ["ADAC", "2026-02"],
+        "maut_quelle": ["ADAC", "2026-08"]
+      },
+      "HU": {
+        "tempo": {"ort": 50, "land": 90, "schnellstrasse": 110, "autobahn": 130},
+        "maut": "E-Vignette für Autobahnen und Schnellstraßen mit „M“.",
+        "tempo_quelle": ["ADAC", "2026-09"],
+        "maut_quelle": ["ADAC", "2026-01"]
+      },
+      "IE": {
+        "tempo": {"ort": 50, "land": 80, "schnellstrasse": 100, "autobahn": 120},
+        "hinweis": "Lokale Landstraßen 60. Stadtkerne 30.",
+        "maut": "Maut nur auf einzelnen Autobahnabschnitten, Brücken und Tunneln.",
+        "tempo_quelle": ["ADAC", "2026-09"],
+        "maut_quelle": ["ADAC", "2026-04"]
+      },
+      "IS": {
+        "tempo": {"ort": 50, "land": 90, "schnellstrasse": null, "autobahn": null},
+        "hinweis": "Auf Schotterstraßen 80.",
+        "maut": "Seit 2026 Gebühr je Kilometer im ganzen Straßennetz. Ein Tunnel kostet extra. Keine Vignette.",
+        "tempo_quelle": ["ADAC", "2026-02"],
+        "maut_quelle": ["ADAC", "2026-01"]
+      },
+      "IT": {
+        "tempo": {"ort": 50, "land": 90, "schnellstrasse": 110, "autobahn": 130},
+        "hinweis": "Bei Regen oder Schnee Autobahn 110, Schnellstraße 90.",
+        "maut": "Streckenmaut auf den Autobahnen. Keine Vignette.",
+        "tempo_quelle": ["ADAC", "2026-04"],
+        "maut_quelle": ["ADAC", "2026-10"]
+      },
+      "LI": {
+        "tempo": {"ort": 50, "land": 80, "schnellstrasse": 100, "autobahn": null},
+        "maut": "Keine Maut, keine Vignette.",
+        "tempo_quelle": ["ADAC", "2026-05"],
+        "maut_quelle": ["ÖAMTC", "2026-12"]
+      },
+      "LT": {
+        "tempo": {"ort": 50, "land": 90, "schnellstrasse": 110, "autobahn": 110},
+        "hinweis": "1. April bis 31. Oktober: Schnellstraße 120, Autobahn 130.",
+        "maut": "Keine Maut für Pkw. Umweltabgabe an der Kurischen Nehrung.",
+        "tempo_quelle": ["ADAC", "2026-04"],
+        "maut_quelle": ["ADAC", "2026-12"]
+      },
+      "LU": {
+        "tempo": {"ort": 50, "land": 90, "schnellstrasse": null, "autobahn": 130},
+        "hinweis": "Bei Nässe Autobahn 110.",
+        "maut": "Keine Maut.",
+        "tempo_quelle": ["ADAC", "2026-02"],
+        "maut_quelle": ["ÖAMTC", "2026-12"]
+      },
+      "LV": {
+        "tempo": {"ort": 50, "land": 90, "schnellstrasse": 90, "autobahn": 90},
+        "hinweis": "Wenige Abschnitte 100 oder 110, dann beschildert.",
+        "maut": "Keine Maut für Pkw. Umweltgebühr in Jūrmala.",
+        "tempo_quelle": ["ADAC", "2026-05"],
+        "maut_quelle": ["ADAC", "2026-12"]
+      },
+      "MC": {
+        "tempo": {"ort": 50, "land": null, "schnellstrasse": null, "autobahn": null},
+        "hinweis": "Auf einigen Straßen 30 oder 70.",
+        "tempo_quelle": ["ADAC", "2026-05"]
+      },
+      "MD": {
+        "tempo": {"ort": 50, "land": 80, "schnellstrasse": 110, "autobahn": null},
+        "hinweis": "In Wohngebieten 20.",
+        "maut": "Vignette für alle öffentlichen Straßen.",
+        "tempo_quelle": ["ADAC", "2026-05"],
+        "maut_quelle": ["ADAC", "2025-09"]
+      },
+      "ME": {
+        "tempo": {"ort": 50, "land": 80, "schnellstrasse": 100, "autobahn": null},
+        "maut": "Maut nur für den Sozina-Tunnel und die Autobahn A1. Keine Vignette.",
+        "tempo_quelle": ["ADAC", "2026-02"],
+        "maut_quelle": ["ADAC", "2026-12"]
+      },
+      "MK": {
+        "tempo": {"ort": 50, "land": 80, "schnellstrasse": 110, "autobahn": 130},
+        "maut": "Streckenmaut auf fast allen Autobahnen. Keine Vignette.",
+        "tempo_quelle": ["ADAC", "2026-02"],
+        "maut_quelle": ["ADAC", "2026-01"]
+      },
+      "MT": {
+        "tempo": {"ort": 50, "land": 80, "schnellstrasse": null, "autobahn": null},
+        "maut": "Keine Maut, keine Vignette. City-Maut in Valletta.",
+        "tempo_quelle": ["ADAC", "2026-04"],
+        "maut_quelle": ["ADAC", "2025-09"]
+      },
+      "NL": {
+        "tempo": {"ort": 50, "land": 80, "schnellstrasse": 100, "autobahn": 100},
+        "hinweis": "Autobahn von 19 bis 6 Uhr: 130.",
+        "maut": "Maut für Pkw nur auf der A24 bei Rotterdam. Bezahlt wird elektronisch.",
+        "tempo_quelle": ["ADAC", "2026-09"],
+        "maut_quelle": ["ADAC", "2025-09"]
+      },
+      "NO": {
+        "tempo": {"ort": 50, "land": 80, "schnellstrasse": 80, "autobahn": 90},
+        "hinweis": "Mit Schild auch höhere Limits.",
+        "maut": "Maut auf vielen Strecken, Brücken und Tunneln und in vielen Städten. Das Kennzeichen wird automatisch erfasst.",
+        "tempo_quelle": ["ADAC", "2026-09"],
+        "maut_quelle": ["ADAC", "2026-12"]
+      },
+      "PL": {
+        "tempo": {"ort": 50, "land": 90, "schnellstrasse": 100, "autobahn": 140},
+        "hinweis": "Vierspurige Schnellstraßen 120.",
+        "maut": "Streckenmaut auf bestimmten Autobahnabschnitten. Keine Vignette.",
+        "tempo_quelle": ["ADAC", "2026-05"],
+        "maut_quelle": ["ADAC", "2026-10"]
+      },
+      "PT": {
+        "tempo": {"ort": 50, "land": 90, "schnellstrasse": 100, "autobahn": 120},
+        "maut": "Streckenmaut auf vielen Autobahnen, zum Teil nur elektronisch. Keine Vignette.",
+        "tempo_quelle": ["ADAC", "2026-09"],
+        "maut_quelle": ["ADAC", "2026-11"]
+      },
+      "RO": {
+        "tempo": {"ort": 50, "land": 90, "schnellstrasse": 100, "autobahn": 130},
+        "maut": "E-Vignette für Autobahnen und Nationalstraßen. Donaubrücken kosten extra.",
+        "tempo_quelle": ["ADAC", "2026-09"],
+        "maut_quelle": ["ADAC", "2026-12"]
+      },
+      "RS": {
+        "tempo": {"ort": 50, "land": 80, "schnellstrasse": 100, "autobahn": 130},
+        "maut": "Streckenmaut auf allen Autobahnen und Schnellstraßen. Keine Vignette.",
+        "tempo_quelle": ["ADAC", "2026-09"],
+        "maut_quelle": ["ADAC", "2026-12"]
+      },
+      "RU": {
+        "tempo": {"ort": 60, "land": 90, "schnellstrasse": null, "autobahn": 110},
+        "tempo_quelle": ["ÖAMTC", "2026-12"]
+      },
+      "SE": {
+        "tempo": {"ort": 50, "land": 80, "schnellstrasse": null, "autobahn": 100},
+        "hinweis": "Es gilt das Schild: Ort 30–70, Land 60–100, Autobahn 90–120.",
+        "maut": "Keine allgemeine Maut. Einige Brücken kosten. City-Maut in Stockholm und Göteborg.",
+        "tempo_quelle": ["ADAC", "2026-09"],
+        "maut_quelle": ["ADAC", "2026-03"]
+      },
+      "SI": {
+        "tempo": {"ort": 50, "land": 90, "schnellstrasse": 110, "autobahn": 130},
+        "maut": "E-Vignette für Autobahnen und die meisten Schnellstraßen. Karawankentunnel kostet extra.",
+        "tempo_quelle": ["ADAC", "2026-09"],
+        "maut_quelle": ["ADAC", "2026-08"]
+      },
+      "SK": {
+        "tempo": {"ort": 50, "land": 90, "schnellstrasse": null, "autobahn": 130},
+        "hinweis": "Stadtautobahnen 90.",
+        "maut": "E-Vignette für Autobahnen und Schnellstraßen.",
+        "tempo_quelle": ["ADAC", "2026-05"],
+        "maut_quelle": ["ADAC", "2025-09"]
+      },
+      "SM": {
+        "tempo": {"ort": null, "land": null, "schnellstrasse": null, "autobahn": null}
+      },
+      "TR": {
+        "tempo": {"ort": 50, "land": 90, "schnellstrasse": 110, "autobahn": 130},
+        "hinweis": "Bestimmte Strecken 140, dann beschildert.",
+        "maut": "Streckenmaut auf Autobahnen, Brücken und Tunneln. Bezahlt wird elektronisch (HGS). Keine Vignette.",
+        "tempo_quelle": ["ADAC", "2026-09"],
+        "maut_quelle": ["ADAC", "2026-12"]
+      },
+      "UA": {
+        "tempo": {"ort": null, "land": null, "schnellstrasse": null, "autobahn": null}
+      },
+      "VA": {
+        "tempo": {"ort": null, "land": null, "schnellstrasse": null, "autobahn": null}
+      },
+      "XK": {
+        "tempo": {"ort": 50, "land": 80, "schnellstrasse": 110, "autobahn": 130},
+        "maut": "Keine mautpflichtigen Straßen. Eine Maut ist geplant.",
+        "tempo_quelle": ["ÖAMTC", "2026-12"],
+        "maut_quelle": ["ÖAMTC", "2026-12"]
+      }
+    }
+  },
+
+  "feiertage": {
+    "stand": "2026-12-28",
+    "quelle": "der Übersicht des DGB",
+    "liste": [
+      {"name": "Neujahr", "tag": "01-01"},
+      {"name": "Karfreitag", "ostern": -2},
+      {"name": "Ostermontag", "ostern": 1},
+      {"name": "Tag der Arbeit", "tag": "05-01"},
+      {"name": "Christi Himmelfahrt", "ostern": 39},
+      {"name": "Pfingstmontag", "ostern": 50},
+      {"name": "Tag der Deutschen Einheit", "tag": "10-03"},
+      {"name": "1. Weihnachtstag", "tag": "12-25"},
+      {"name": "2. Weihnachtstag", "tag": "12-26"},
+      {"name": "Heilige Drei Könige", "tag": "01-06", "laender": ["BW", "BY", "ST"]},
+      {"name": "Internationaler Frauentag", "tag": "03-08", "laender": ["BE", "MV"]},
+      {"name": "Fronleichnam", "ostern": 60, "laender": ["NW", "HE", "RP", "BW", "BY", "SL"], "in_teilen": ["SN", "TH"]},
+      {"name": "Mariä Himmelfahrt", "tag": "08-15", "laender": ["SL"], "in_teilen": ["BY"]},
+      {"name": "Weltkindertag", "tag": "09-20", "laender": ["TH"]},
+      {"name": "Reformationstag", "tag": "10-31", "laender": ["SH", "HH", "NI", "HB", "BB", "MV", "SN", "ST", "TH"]},
+      {"name": "Allerheiligen", "tag": "11-01", "laender": ["NW", "RP", "BW", "BY", "SL"]},
+      {"name": "Buß- und Bettag", "regel": "mittwoch_vor_23_11", "laender": ["SN"]}
+    ]
+  }
+}

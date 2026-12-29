@@ -1,0 +1,44 @@
+# Tank-App: PACE-Tankstellen und PACE-Marken
+# Zeilen mit # am Anfang sind Notizen. Die App liest sie nicht.
+#
+# So erweiterst Du die Liste: neue Zeile anfügen, speichern, bei GitHub hochladen.
+#   T; Straße und Hausnummer; Ort      eine Tankstelle, an der PACE sicher geht
+#   M; Marke                           eine Marke mit dem Zeichen „PACE möglich“
+# Zwischen den Angaben steht ein Strichpunkt.
+# Die Straße muss so heißen wie in der App. „Str.“ und „Straße“ zählen gleich.
+
+# Tankstellen (aus Svens PACE-App, Stand 27.11.2026)
+T; Westtangente 5; Waiblingen
+T; Ruhrstr. 5; Waiblingen
+T; Winnender Str. 34; Waiblingen
+T; Neckarstr. 46; Waiblingen
+T; Schorndorfer Str. 37; Fellbach
+T; Höhenstr. 12; Fellbach
+T; Daimlerstr. 2; Fellbach
+T; Hedelfinger Str. 17; Stuttgart
+T; Arnoldstr. 45; Stuttgart
+T; Rotweg 15; Stuttgart
+T; Ludwigsburger Str. 15; Stuttgart
+T; Schozacher Str. 51; Stuttgart
+T; Siemensstr. 46; Stuttgart
+T; Heilbronner Str. 92; Stuttgart
+T; Rotenwaldstr. 146; Stuttgart
+T; Neckarstr. 60; Remseck
+T; Waiblinger Str. 15; Winnenden
+T; Schorndorfer Str. 26; Remshalden
+T; Alfred-Klingele-Str. 10; Remshalden
+
+# Marken (Partner laut pacedrive.com, Stand 26.12.2026, dazu HEM aus Svens Liste)
+M; Q1
+M; Classic
+M; OIL
+M; AVIA
+M; bft
+M; Raiffeisen
+M; IP
+M; Tamoil
+M; JET
+M; Hoyer
+M; Esso
+M; OMV
+M; HEM

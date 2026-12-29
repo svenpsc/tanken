@@ -1,0 +1,10 @@
+# Tank-App: freier Text
+# Zeilen mit # am Anfang sind Notizen. Die App liest sie nicht.
+#
+# Eine Zeile je Text: erster Tag - letzter Tag, dann der Text.
+# Beispiel (ohne das # am Anfang):
+#   05.01.2027 - 12.01.2027 Hier steht Dein freier Text
+#
+# Der Text ist vom ersten bis zum letzten Tag zu sehen, beide Tage zählen ganz.
+# Achtung: Diese Datei ist öffentlich. Bitte nichts Privates hineinschreiben.
+
