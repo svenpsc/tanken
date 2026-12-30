@@ -2,7 +2,7 @@
 <html lang="de" data-theme="auto">
 <head>
 <meta charset="utf-8">
-<meta name="fassung" content="2026-12-29 17:34">
+<meta name="fassung" content="2026-12-30 19:15">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0F1C2B">
 <title>Tank-App</title>
@@ -104,6 +104,7 @@ button{cursor:pointer}
    Die Schrift ist etwas kleiner als vorher (7,4 statt 8 Prozent der Breite), damit das Feld neben dem Preis Platz hat. */
 .rec .dist{font-size:clamp(21px,7.4vw,40px);font-weight:700;white-space:nowrap;border-radius:14px;padding:.12em .3em .14em;margin-bottom:.1em}
 @media (max-width:340px){ .rec .dist{font-size:21px} }
+.rec .dist{line-height:1.08;text-align:center} .rec .dist small{display:block;font-size:12.5px;font-weight:700;line-height:1.15;letter-spacing:.01em;margin-top:1px}
 .rec .dist.d1{background:#3DDC84;color:#04241A}
 .rec .dist.d2{background:#FFD21F;color:#1F1A00}
 .rec .dist.d3{background:#FF9A2E;color:#231000}
@@ -162,6 +163,17 @@ button{cursor:pointer}
 .set .f{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
 .set .f:first-of-type{border-top:0}
 .set label{font-weight:600}
+.pk{border:1.5px solid var(--muted);border-radius:14px;margin:12px 0;overflow:hidden}
+.pk h3{margin:0}
+.pkh{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:46px;border:0;background:var(--tap);color:var(--ink);padding:0 12px;text-align:left;font:inherit;font-size:17px;font-weight:800}
+.pkh::after{content:'\25BE';color:var(--muted);font-size:17px}
+.pkh[aria-expanded="false"]::after{content:'\25B8'}
+.pkb{padding:0 12px 4px} .pkb[hidden]{display:none}
+.set .ln{display:block;padding-right:31px} .set .ln label{display:inline}
+.ib{position:relative;width:24px;height:24px;margin:0 -30px 0 6px;padding:0;border:0;border-radius:50%;background:var(--tap);color:var(--ink);font:inherit;font-size:14px;font-weight:800;line-height:24px;vertical-align:middle}
+.ib::after{content:'';position:absolute;inset:-10px}
+.ib[aria-expanded="true"]{background:var(--pace);color:var(--card)}
+.bs{grid-column:1/-1} .bs[hidden]{display:none} .bs small{display:block} .bs small+small{margin-top:6px}
 .set small{grid-column:1/-1;color:var(--muted);font-size:14px}
 .set input[type="number"]{width:96px;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:0 10px;text-align:right}
 .set input[type="checkbox"]{width:26px;height:26px;accent-color:var(--accent)}
@@ -208,7 +220,7 @@ button{cursor:pointer}
 .ort.tap{cursor:pointer}
 .ort{position:relative}
 .ort .i{position:absolute;top:7px;right:9px;font-size:11.5px;font-weight:700;letter-spacing:.04em;line-height:1;border:1.5px solid var(--line);border-radius:999px;padding:3px 8px;color:var(--muted)}
-.set .f.demo{grid-template-columns:1fr}
+.set .f.demo{grid-template-columns:minmax(0,1fr)}
 .set .demorow{display:flex;gap:8px;flex-wrap:wrap}
 .set .demorow select{flex:1;min-width:0}
 
@@ -310,14 +322,16 @@ footer details span{display:block;margin:0 0 9px}
 }
 
 /* Fassung vom 29.12.2026: gesetzliche Änderungen beim Sprit */
-.lawline{display:flex;align-items:center;gap:8px;margin:0 0 12px;padding:8px 12px;border:1.5px solid var(--warn,#F2B33D);border-radius:12px;background:var(--card);font-size:15px;font-weight:700;min-height:44px;cursor:pointer}
-.lawline .d{flex:none;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--warn,#F2B33D)}
-.lawline .t{flex:1;min-width:0}
-.lawline .n{flex:none;font-size:12.5px;color:var(--muted)}
-.lawline .a{flex:none;color:var(--muted);font-size:20px}
-.lawline.done{border-color:var(--line)} .lawline.done .d{color:var(--muted)}
+.lawline{display:flex;align-items:center;gap:10px;margin:0 0 12px;padding:8px 12px;border:1.5px solid var(--warn,#F2B33D);border-radius:12px;background:var(--card);font-size:15px;font-weight:700;line-height:1.2;min-height:44px;cursor:pointer}
+.lawline .x{flex:1;min-width:0;display:flex;align-items:center;gap:10px;animation:lawbl calc(20s/14) ease-in-out 14}
+.lawline .z{flex:none;width:26px;height:26px;border-radius:50%;background:var(--warn,#F2B33D);color:var(--card);font-size:18px;font-weight:800;line-height:1;display:flex;align-items:center;justify-content:center}
+.lawline .g{flex:1;min-width:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:7px 8px;align-items:center}
+.lawline .d{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--warn,#F2B33D);white-space:nowrap}
+.lawline .t{min-width:0;overflow-wrap:anywhere}
+.lawline .e{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;color:var(--muted)}
+.lawline .n{font-size:12.5px} .lawline .a{font-size:20px}
+.lawline.done{border-color:var(--line)} .lawline.done .x{animation:none} .lawline.done .d{color:var(--muted)} .lawline.done .z{background:var(--muted)}
 @keyframes lawbl{0%,100%{opacity:1}50%{opacity:.18}}
-.bl{animation:lawbl 1.4s ease-in-out infinite}
 .laws{position:fixed;inset:0;z-index:60;background:var(--bg);color:var(--ink);padding:16px 16px 20px;overflow:auto}
 .laws h2{margin:0 0 4px;font-size:21px}.laws .lead{margin:0 0 12px;font-size:13.5px;color:var(--muted)}
 .laws .it{border:1.5px solid var(--warn,#F2B33D);border-radius:14px;background:var(--card);padding:10px 12px;margin:0 0 9px;max-width:640px}
@@ -393,60 +407,112 @@ footer #datw{flex:0 0 100%;color:var(--warn);font-weight:600} footer #datw span{
   <section class="set" id="settings" hidden>
     <h2>Einstellungen</h2>
     <p class="sharerow"><button class="btn ghost" id="btnShare" type="button">App teilen</button></p>
-    <div class="f">
-      <label for="apiKey">Tankerkönig-Schlüssel</label><span></span>
+    <section class="pk" data-pk="key">
+      <h3><button class="pkh" type="button" aria-expanded="true" aria-controls="pk_key">Schlüssel</button></h3>
+      <div class="pkb" id="pk_key">
+      <div class="f">
+      <span class="ln"><label for="apiKey">Tankerkönig-Schlüssel</label><button class="ib" type="button" aria-expanded="false" aria-controls="b_apiKey" aria-label="Beschreibung: Tankerkönig-Schlüssel">i</button></span><span></span>
       <div class="keyrow">
         <input id="apiKey" type="password" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx">
         <button class="btn ghost" id="btnShowKey" type="button">Zeigen</button>
       </div>
-      <small>Der Schlüssel bleibt nur auf diesem Handy gespeichert. Er geht nur an Tankerkönig.</small>
-    </div>
-    <div class="f"><label for="litersDiesel">Diesel-Auto: Liter je Tankung</label><input id="litersDiesel" type="number" min="5" max="150" step="1"></div>
-    <div class="f"><label for="litersE10">E10-Auto: Liter je Tankung</label><input id="litersE10" type="number" min="5" max="150" step="1">
-      <small>Die App rechnet mit der Menge des Autos, das gerade fährt. Trage ein, wie viel Du meist tankst.</small></div>
-    <div class="f"><label for="detour">Umweg in € je km</label><input id="detour" type="number" min="0" max="2" step="0.05">
-      <small>Rechnet die Entfernung (Luftlinie, einfache Strecke) in die Kosten ein. 0 schaltet das aus.</small></div>
-    <div class="f"><label for="pace">PACE berücksichtigen</label><input id="pace" type="checkbox">
-      <small>Ohne Haken zählt nur der Preis, und die PACE-Kennzeichen entfallen.</small></div>
-    <div class="f"><label for="paceTol">PACE darf teurer sein (€ je Tankung)</label><input id="paceTol" type="number" min="0" max="20" step="0.1">
-      <small>„PACE möglich“ steht bei Marken, die PACE als Partner nennt. Nicht jede Station macht mit. Das Kennzeichen ändert die Empfehlung nicht. Tippe die Station in der Liste an und bestätige sie.</small></div>
-    <div class="f"><label for="club">Shell: ClubSmart-Rabatt einrechnen</label><input id="club" type="checkbox"></div>
-    <div class="f"><label for="clubCt">ClubSmart-Rabatt in Cent je Liter</label><input id="clubCt" type="number" min="0" max="20" step="0.5"></div>
-    <div class="f"><label for="closed">Geschlossene Tankstellen zeigen</label><input id="closed" type="checkbox"></div>
-    <div class="f"><label for="spdWide">Größerer Umkreis ab diesem Tempo (km/h)</label><input id="spdWide" type="number" min="30" max="200" step="5"></div>
-    <div class="f"><label for="wideKm">Umkreis bei diesem Tempo (km)</label><input id="wideKm" type="number" min="10" max="20" step="1">
-      <small>Erlaubt sind 10 bis 20 km. Tankerkönig sucht höchstens 25 km weit. Über 15 km können bei schneller Fahrt am Rand zeitweise Tankstellen fehlen, bis die App wieder Preise holt.</small></div>
-    <div class="f"><label for="spdAhead">Nur Tankstellen in Fahrtrichtung ab diesem Tempo (km/h)</label><input id="spdAhead" type="number" min="30" max="200" step="5">
-      <small>Erlaubt sind 30 bis 200 km/h. Beide Regeln schalten erst um, wenn das Tempo 10 Sekunden lang darüber oder darunter liegt. Ein größerer eigener Umkreis bleibt.</small></div>
-    <div class="f"><label for="distG">Entfernung grün bis (km)</label><input id="distG" type="number" min="0.1" max="25" step="0.1"></div>
-    <div class="f"><label for="distY">Entfernung gelb bis (km)</label><input id="distY" type="number" min="0.1" max="25" step="0.1"></div>
-    <div class="f"><label for="distO">Entfernung orange bis (km)</label><input id="distO" type="number" min="0.1" max="25" step="0.1">
-      <small>Färbt das Feld mit der Entfernung in der großen Kachel. Darüber ist es rot. Gemessen wird die Luftlinie. Die App ordnet die drei Werte von klein nach groß.</small></div>
-    <div class="f"><label for="wake">Bildschirm anlassen</label><input id="wake" type="checkbox"></div>
-    <div class="f"><label for="theme">Darstellung</label>
+    
+        <div class="bs" id="b_apiKey" hidden><small>Der Schlüssel bleibt nur auf diesem Handy gespeichert. Er geht nur an Tankerkönig.</small></div></div>
+      </div>
+    </section>
+    <section class="pk" data-pk="tank">
+      <h3><button class="pkh" type="button" aria-expanded="true" aria-controls="pk_tank">Tanken</button></h3>
+      <div class="pkb" id="pk_tank">
+      <div class="f"><span class="ln"><label for="litersDiesel">Diesel-Auto: Liter je Tankung</label><button class="ib" type="button" aria-expanded="false" aria-controls="b_litersDiesel" aria-label="Beschreibung: Diesel-Auto: Liter je Tankung">i</button></span><input id="litersDiesel" type="number" min="5" max="150" step="1">
+        <div class="bs" id="b_litersDiesel" hidden><small>Die App rechnet mit der Menge des Autos, das gerade fährt. Trage ein, wie viel Du meist tankst.</small></div></div>
+      <div class="f"><label for="litersE10">E10-Auto: Liter je Tankung</label><input id="litersE10" type="number" min="5" max="150" step="1"></div>
+      <div class="f"><span class="ln"><label for="detour">Umweg in € je km</label><button class="ib" type="button" aria-expanded="false" aria-controls="b_detour" aria-label="Beschreibung: Umweg in € je km">i</button></span><input id="detour" type="number" min="0" max="2" step="0.05">
+        <div class="bs" id="b_detour" hidden><small>Rechnet die Entfernung (Luftlinie, einfache Strecke) in die Kosten ein. 0 schaltet das aus.</small></div></div>
+      <div class="f"><label for="closed">Geschlossene Tankstellen zeigen</label><input id="closed" type="checkbox"></div>
+      </div>
+    </section>
+    <section class="pk" data-pk="pace">
+      <h3><button class="pkh" type="button" aria-expanded="true" aria-controls="pk_pace">PACE</button></h3>
+      <div class="pkb" id="pk_pace">
+      <div class="f"><span class="ln"><label for="pace">PACE berücksichtigen</label><button class="ib" type="button" aria-expanded="false" aria-controls="b_pace" aria-label="Beschreibung: PACE berücksichtigen">i</button></span><input id="pace" type="checkbox">
+        <div class="bs" id="b_pace" hidden><small>Ohne Haken zählt nur der Preis, und die PACE-Kennzeichen entfallen.</small><small>„PACE möglich“ steht bei Marken, die PACE als Partner nennt. Nicht jede Station macht mit. Das Kennzeichen ändert die Empfehlung nicht. Tippe die Station in der Liste an und bestätige sie.</small></div></div>
+      <div class="f"><span class="ln"><label for="paceTol">PACE darf teurer sein (€&nbsp;je&nbsp;Tankung)</label><button class="ib" type="button" aria-expanded="false" aria-controls="b_paceTol" aria-label="Beschreibung: PACE darf teurer sein (€&nbsp;je&nbsp;Tankung)">i</button></span><input id="paceTol" type="number" min="0" max="20" step="0.1">
+        <div class="bs" id="b_paceTol" hidden><small>Verglichen wird mit der günstigsten Tankstelle.</small></div></div>
+      <div class="f"><span class="ln"><label for="paceKm">PACE darf weiter weg sein (km)</label><button class="ib" type="button" aria-expanded="false" aria-controls="b_paceKm" aria-label="Beschreibung: PACE darf weiter weg sein (km)">i</button></span><input id="paceKm" type="number" min="0" max="10" step="0.5">
+        <div class="bs" id="b_paceKm" hidden><small>So viele Kilometer darf die PACE-Tankstelle weiter weg sein als die günstigste. Gemessen wird die Luftlinie. Liegt sie weiter weg, empfiehlt die App die günstigste. Bei 0 gewinnt bei gleichem Preis immer die nähere Tankstelle.</small></div></div>
+      </div>
+    </section>
+    <section class="pk" data-pk="club">
+      <h3><button class="pkh" type="button" aria-expanded="true" aria-controls="pk_club">Shell ClubSmart</button></h3>
+      <div class="pkb" id="pk_club">
+      <div class="f"><label for="club">Shell: ClubSmart-Rabatt einrechnen</label><input id="club" type="checkbox"></div>
+      <div class="f"><label for="clubCt">ClubSmart-Rabatt in Cent je Liter</label><input id="clubCt" type="number" min="0" max="20" step="0.5"></div>
+      </div>
+    </section>
+    <section class="pk" data-pk="tempo">
+      <h3><button class="pkh" type="button" aria-expanded="true" aria-controls="pk_tempo">Umkreis und Tempo</button></h3>
+      <div class="pkb" id="pk_tempo">
+      <div class="f"><label for="spdWide">Größerer Umkreis ab diesem Tempo (km/h)</label><input id="spdWide" type="number" min="30" max="200" step="5"></div>
+      <div class="f"><span class="ln"><label for="wideKm">Umkreis bei diesem Tempo (km)</label><button class="ib" type="button" aria-expanded="false" aria-controls="b_wideKm" aria-label="Beschreibung: Umkreis bei diesem Tempo (km)">i</button></span><input id="wideKm" type="number" min="10" max="20" step="1">
+        <div class="bs" id="b_wideKm" hidden><small>Erlaubt sind 10 bis 20 km. Tankerkönig sucht höchstens 25 km weit. Über 15 km können bei schneller Fahrt am Rand zeitweise Tankstellen fehlen, bis die App wieder Preise holt.</small></div></div>
+      <div class="f"><span class="ln"><label for="spdAhead">Nur Tankstellen in Fahrtrichtung ab diesem Tempo (km/h)</label><button class="ib" type="button" aria-expanded="false" aria-controls="b_spdAhead" aria-label="Beschreibung: Nur Tankstellen in Fahrtrichtung ab diesem Tempo (km/h)">i</button></span><input id="spdAhead" type="number" min="30" max="200" step="5">
+        <div class="bs" id="b_spdAhead" hidden><small>Erlaubt sind 30 bis 200 km/h. Beide Regeln schalten erst um, wenn das Tempo 10 Sekunden lang darüber oder darunter liegt. Ein größerer eigener Umkreis bleibt.</small></div></div>
+      </div>
+    </section>
+    <section class="pk" data-pk="farbe">
+      <h3><button class="pkh" type="button" aria-expanded="true" aria-controls="pk_farbe">Farben der Entfernung</button></h3>
+      <div class="pkb" id="pk_farbe">
+      <div class="f"><span class="ln"><label for="distG">Entfernung grün bis (km)</label><button class="ib" type="button" aria-expanded="false" aria-controls="b_distG" aria-label="Beschreibung: Entfernung grün bis (km)">i</button></span><input id="distG" type="number" min="0.1" max="25" step="0.1">
+        <div class="bs" id="b_distG" hidden><small>Färbt das Feld mit der Entfernung in der großen Kachel. Darüber ist es rot. Gemessen wird die Luftlinie. Die App ordnet die drei Werte von klein nach groß.</small></div></div>
+      <div class="f"><label for="distY">Entfernung gelb bis (km)</label><input id="distY" type="number" min="0.1" max="25" step="0.1"></div>
+      <div class="f"><label for="distO">Entfernung orange bis (km)</label><input id="distO" type="number" min="0.1" max="25" step="0.1"></div>
+      </div>
+    </section>
+    <section class="pk" data-pk="schirm">
+      <h3><button class="pkh" type="button" aria-expanded="true" aria-controls="pk_schirm">Bildschirm</button></h3>
+      <div class="pkb" id="pk_schirm">
+      <div class="f"><label for="theme">Darstellung</label>
       <select id="theme"><option value="auto">Wie das Handy</option><option value="light">Hell</option><option value="dark">Dunkel</option></select></div>
-    <div class="f"><label for="border">Grenzen anzeigen (Bundesland und Staat)</label><input id="border" type="checkbox"></div>
-    <div class="f"><label for="hist">Historischer Modus Baden-Württemberg</label><input id="hist" type="checkbox">
-      <small>Zeigt in Baden-Württemberg die alten Länder: Königreich Württemberg, Großherzogtum Baden, Hohenzollernsche Lande und in Bad Wimpfen Großherzogtum Hessen. Jedes Land hat seine Flagge mit Wappen. Grenzen nach dem Stand des 19. Jahrhunderts (LGL). Der Landkreis bleibt der heutige. Braucht „Grenzen anzeigen“.</small></div>
-    <div class="f"><label for="borderSec">Anzeige und Hymne in Sekunden</label><input id="borderSec" type="number" min="5" max="60" step="1"></div>
-    <div class="f"><label for="anthem">Hymne an Staatsgrenzen spielen</label><input id="anthem" type="checkbox">
-      <small>Tippe einmal je Fahrt auf „Ton an“. Die Hymne kommt von Wikimedia Commons und braucht Internet. Im historischen Modus spielt die App an den alten Grenzen 20 Sekunden das Lied des Landes: Württemberg, Baden und Hohenzollern. Diese drei Lieder stecken in der App. Hessen hat kein Lied. Der Schalter gilt auch für diese Lieder.</small></div>
-    <div class="f"><label for="info">Maut und Tempolimits an Staatsgrenzen zeigen</label><input id="info" type="checkbox">
-      <small>Stand: <span data-stand="info"></span>, nach <span data-quelle="info"></span>. Ohne Gewähr. Es gilt das Schild vor Ort. Im Ausland stehen die Tempolimits auch in der Karte mit dem Ort. Ein Tipp auf die Karte zeigt alle Angaben noch einmal.</small></div>
-    <div class="f"><label for="ahead">Hinweis „Grenze voraus“</label><input id="ahead" type="checkbox"></div>
-    <div class="f"><label for="aheadKm">Hinweis ab dieser Entfernung (km)</label><input id="aheadKm" type="number" min="5" max="30" step="1">
-      <small>Erlaubt sind 5 bis 30 km. Der Hinweis kommt an jeder Staatsgrenze, wenn Du darauf zufährst. Er steht 20 Sekunden groß da, danach klein in der Karte mit dem Ort. Die Entfernung ist Luftlinie und bis etwa 2 km ungenau. Braucht „Grenzen anzeigen“.</small></div>
-    <div class="f"><label for="pauseMin">Pausen-Hinweis nach Minuten Fahrt</label><input id="pauseMin" type="number" min="0" max="300" step="5">
-      <small>Erlaubt sind 30 bis 300 Minuten. 0 schaltet den Hinweis aus. Eine Pause sind 15 Minuten Stillstand oder 15 Minuten ohne die App. Danach zählt die App neu. Sie zählt nur, solange sie zu sehen ist.</small></div>
-    <div class="f"><label for="full">Vollbild</label><input id="full" type="checkbox">
-      <small>Der erste Tipp nach dem Start schaltet auf Vollbild. Die App zeigt dann oben die Uhrzeit. Zurück geht es mit der Zurück-Geste des Handys. Danach bringt die Taste „Vollbild“ es wieder.</small></div>
-    <div class="f"><label for="law_">Hinweis auf gesetzliche Änderungen</label><input id="law_" type="checkbox">
-      <small>Zeigt beschlossene Regeln, die den Preis an der Zapfsäule ändern, ab 14 Tagen vor dem Stichtag und bis 7 Tage danach. Kommendes blinkt, Umgesetztes nicht. Stand der Liste: <span data-stand="law"></span>. Ohne Gewähr.</small></div>
-    <p class="sharerow"><button class="btn ghost" id="btnLaw" type="button">Was sich beim Sprit ändert</button></p>
-    <div class="f"><label for="ping">Ping beim Wechsel des Landkreises</label><input id="ping" type="checkbox">
-      <small>Ein kurzer Ton, wenn der Name des neuen Kreises blinkt. Braucht „Ton an“ und „Grenzen anzeigen“. An Landes- und Staatsgrenzen bleibt er still.</small></div>
-    <div class="f demo"><label for="demoSel">Grenz-Anzeige testen</label>
+      <div class="f"><label for="wake">Bildschirm anlassen</label><input id="wake" type="checkbox"></div>
+      <div class="f"><span class="ln"><label for="full">Vollbild</label><button class="ib" type="button" aria-expanded="false" aria-controls="b_full" aria-label="Beschreibung: Vollbild">i</button></span><input id="full" type="checkbox">
+        <div class="bs" id="b_full" hidden><small>Der erste Tipp nach dem Start schaltet auf Vollbild. Die App zeigt dann oben die Uhrzeit. Zurück geht es mit der Zurück-Geste des Handys. Danach bringt die Taste „Vollbild“ es wieder.</small></div></div>
+      </div>
+    </section>
+    <section class="pk" data-pk="grenze">
+      <h3><button class="pkh" type="button" aria-expanded="true" aria-controls="pk_grenze">Grenzen</button></h3>
+      <div class="pkb" id="pk_grenze">
+      <div class="f"><label for="border">Grenzen anzeigen (Bundesland und Staat)</label><input id="border" type="checkbox"></div>
+      <div class="f"><label for="borderSec">Anzeige und Hymne in Sekunden</label><input id="borderSec" type="number" min="5" max="60" step="1"></div>
+      <div class="f"><span class="ln"><label for="anthem">Hymne an Staatsgrenzen spielen</label><button class="ib" type="button" aria-expanded="false" aria-controls="b_anthem" aria-label="Beschreibung: Hymne an Staatsgrenzen spielen">i</button></span><input id="anthem" type="checkbox">
+        <div class="bs" id="b_anthem" hidden><small>Tippe einmal je Fahrt auf „Ton an“. Die Hymne kommt von Wikimedia Commons und braucht Internet. Im historischen Modus spielt die App an den alten Grenzen 20 Sekunden das Lied des Landes: Württemberg, Baden und Hohenzollern. Diese drei Lieder stecken in der App. Hessen hat kein Lied. Der Schalter gilt auch für diese Lieder.</small></div></div>
+      <div class="f"><span class="ln"><label for="ping">Ping beim Wechsel des Landkreises</label><button class="ib" type="button" aria-expanded="false" aria-controls="b_ping" aria-label="Beschreibung: Ping beim Wechsel des Landkreises">i</button></span><input id="ping" type="checkbox">
+        <div class="bs" id="b_ping" hidden><small>Ein kurzer Ton, wenn der Name des neuen Kreises blinkt. Braucht „Ton an“ und „Grenzen anzeigen“. An Landes- und Staatsgrenzen bleibt er still.</small></div></div>
+      <div class="f"><span class="ln"><label for="hist">Historischer Modus Baden-Württemberg</label><button class="ib" type="button" aria-expanded="false" aria-controls="b_hist" aria-label="Beschreibung: Historischer Modus Baden-Württemberg">i</button></span><input id="hist" type="checkbox">
+        <div class="bs" id="b_hist" hidden><small>Zeigt in Baden-Württemberg die alten Länder: Königreich Württemberg, Großherzogtum Baden, Hohenzollernsche Lande und in Bad Wimpfen Großherzogtum Hessen. Jedes Land hat seine Flagge mit Wappen. Grenzen nach dem Stand des 19. Jahrhunderts (LGL). Der Landkreis bleibt der heutige. Braucht „Grenzen anzeigen“.</small></div></div>
+      <div class="f demo"><label for="demoSel">Grenz-Anzeige testen</label>
       <div class="demorow"><select id="demoSel"></select><button class="btn ghost" id="btnDemo" type="button">Zeigen</button></div></div>
+      </div>
+    </section>
+    <section class="pk" data-pk="ausland">
+      <h3><button class="pkh" type="button" aria-expanded="true" aria-controls="pk_ausland">Fahrt ins Ausland</button></h3>
+      <div class="pkb" id="pk_ausland">
+      <div class="f"><span class="ln"><label for="info">Maut und Tempolimits an Staatsgrenzen zeigen</label><button class="ib" type="button" aria-expanded="false" aria-controls="b_info" aria-label="Beschreibung: Maut und Tempolimits an Staatsgrenzen zeigen">i</button></span><input id="info" type="checkbox">
+        <div class="bs" id="b_info" hidden><small>Stand: <span data-stand="info"></span>, nach <span data-quelle="info"></span>. Ohne Gewähr. Es gilt das Schild vor Ort. Im Ausland stehen die Tempolimits auch in der Karte mit dem Ort. Ein Tipp auf die Karte zeigt alle Angaben noch einmal.</small></div></div>
+      <div class="f"><span class="ln"><label for="ahead">Hinweis „Grenze voraus“</label><button class="ib" type="button" aria-expanded="false" aria-controls="b_ahead" aria-label="Beschreibung: Hinweis „Grenze voraus“">i</button></span><input id="ahead" type="checkbox">
+        <div class="bs" id="b_ahead" hidden><small>Erlaubt sind 5 bis 30 km. Der Hinweis kommt an jeder Staatsgrenze, wenn Du darauf zufährst. Er steht 20 Sekunden groß da, danach klein in der Karte mit dem Ort. Die Entfernung ist Luftlinie und bis etwa 2 km ungenau. Braucht „Grenzen anzeigen“.</small></div></div>
+      <div class="f"><label for="aheadKm">Hinweis ab dieser Entfernung (km)</label><input id="aheadKm" type="number" min="5" max="30" step="1"></div>
+      </div>
+    </section>
+    <section class="pk" data-pk="hinweis">
+      <h3><button class="pkh" type="button" aria-expanded="true" aria-controls="pk_hinweis">Hinweise</button></h3>
+      <div class="pkb" id="pk_hinweis">
+      <div class="f"><span class="ln"><label for="pauseMin">Pausen-Hinweis nach Minuten Fahrt</label><button class="ib" type="button" aria-expanded="false" aria-controls="b_pauseMin" aria-label="Beschreibung: Pausen-Hinweis nach Minuten Fahrt">i</button></span><input id="pauseMin" type="number" min="0" max="300" step="5">
+        <div class="bs" id="b_pauseMin" hidden><small>Erlaubt sind 30 bis 300 Minuten. 0 schaltet den Hinweis aus. Eine Pause sind 15 Minuten Stillstand oder 15 Minuten ohne die App. Danach zählt die App neu. Sie zählt nur, solange sie zu sehen ist.</small></div></div>
+      <div class="f"><span class="ln"><label for="law_">Hinweis auf gesetzliche Änderungen</label><button class="ib" type="button" aria-expanded="false" aria-controls="b_law_" aria-label="Beschreibung: Hinweis auf gesetzliche Änderungen">i</button></span><input id="law_" type="checkbox">
+        <div class="bs" id="b_law_" hidden><small>Zeigt beschlossene Regeln, die den Preis an der Zapfsäule ändern, ab 14 Tagen vor dem Stichtag und bis 7 Tage danach, höchstens die nächsten drei. Kommendes blinkt 20 Sekunden und steht dann ruhig. Tippe darauf, um die Beschreibung zu lesen. Stand der Liste: <span data-stand="law"></span>. Ohne Gewähr.</small></div></div>
+      <p class="sharerow"><button class="btn ghost" id="btnLaw" type="button">Was sich beim Sprit ändert</button></p>
+      </div>
+    </section>
     <div class="acts">
       <button class="btn" id="btnSave" type="button">Speichern</button>
       <button class="btn ghost" id="btnReload" type="button">Preise neu laden</button>
@@ -3249,7 +3315,8 @@ const MANUAL_MIN  = 60*1000;     // Taste „neu laden“ frühestens nach 1 Min
 const STALE       = 10*60*1000;
 
 /* ---------- Zustand ---------- */
-const DEF = {key:'',fuel:'diesel',radius:5,sort:'preis',litersDiesel:60,litersE10:42,detour:0.30,paceTol:1,club:true,clubCt:2,closed:false,wake:true,theme:'auto',border:true,borderSec:20,anthem:true,info:true,hist:false,pace:true,spdWide:80,spdAhead:100,wideKm:10,distG:1,distY:3,distO:5,ahead:true,aheadKm:10,pauseMin:120,full:false,law:true,ping:true,paceOv:{}};
+const PACEKM_MAX=10;       // PACE darf höchstens so viele km weiter weg sein als die günstigste (Svens Wahl vom 30.12.2026, einstellbar)
+const DEF = {key:'',fuel:'diesel',radius:5,sort:'preis',litersDiesel:60,litersE10:42,detour:0.30,paceTol:1,paceKm:1,club:true,clubCt:2,closed:false,wake:true,theme:'auto',border:true,borderSec:20,anthem:true,info:true,hist:false,pace:true,spdWide:80,spdAhead:100,wideKm:10,distG:1,distY:3,distO:5,ahead:true,aheadKm:10,pauseMin:120,full:false,law:true,ping:true,paceOv:{}};
 let S = load();
 const T = {lock:null,pos:null,geoErr:null,stations:[],fetchedAt:0,tried:0,fetchPos:null,fetchRad:0,busy:false,err:'',open:null,wl:null,wakeNo:false};
 const $ = id => document.getElementById(id);
@@ -3261,6 +3328,7 @@ function load(){
     const r=Object.assign({},DEF,o,{paceOv:Object.assign({},o.paceOv)});
     for(const k of ['spdWide','spdAhead']){ const v=Math.round(Number(r[k])); r[k] = (v>=SPD_MIN && v<=SPD_MAX) ? v : DEF[k]; }
     r.pace = r.pace!==false; r.hist = r.hist===true;
+    { const v=Number(r.paceKm); r.paceKm = (r.paceKm!=='' && r.paceKm!==null && isFinite(v) && v>=0 && v<=PACEKM_MAX) ? v : DEF.paceKm; }
     { const v=Math.round(Number(r.wideKm)); r.wideKm = (v>=WIDE_MIN && v<=WIDE_MAX) ? v : DEF.wideKm; }
     distFix(r);
     r.ahead = r.ahead!==false; r.full = r.full===true; r.law = r.law!==false; r.ping = r.ping!==false;
@@ -3397,7 +3465,7 @@ function renderSpeed(){
   });
 }
 function compute(){
-  if(!T.pos) return {rows:[],rec:null,cheap:null,pace:null};
+  if(!T.pos) return {rows:[],rec:null,cheap:null,pace:null,paceFar:0,twin:null,far:0};
   const rows=[], L=litersNow(), R=radiusNow(), onlyAhead=aheadOn();
   for(const s of T.stations){
     const price=s[S.fuel];
@@ -3407,18 +3475,24 @@ function compute(){
     if(onlyAhead && !ahead(s)) continue;
     if(!s.isOpen && !S.closed) continue;
     const club = S.club && isShell(s);
-    const eff = club ? price - S.clubCt/100 : price;
+    const eff = Math.round((club ? price - S.clubCt/100 : price)*10000)/10000;      // ohne Rundungsrest, damit gleiche Preise wirklich gleich sind
     rows.push({s,price,eff,club,dist,pace:isPace(s),maybe:paceMaybe(s),open:!!s.isOpen,cost:eff*L + S.detour*dist});
   }
   const open=rows.filter(r=>r.open);
   const byCost=(a,b)=>a.cost-b.cost||a.dist-b.dist;
   const cheap=open.slice().sort(byCost)[0]||null;
-  const pace=open.filter(r=>r.pace).sort(byCost)[0]||null;
-  let rec=cheap;
-  if(cheap && pace && cents(pace.cost-cheap.cost)<=S.paceTol) rec=pace;
+  /* Bei gleichem Preis (nach ClubSmart) gewinnt der kürzere Weg, Luftlinie. PACE geht nur vor, wenn sie gleich teuer oder im erlaubten
+     Aufpreis ist und höchstens S.paceKm weiter weg liegt als die günstigste (Svens Wahl vom 30.12.2026). */
+  const far=r=>Math.round((r.dist-cheap.dist)*10)/10;
+  const ok =r=>r.eff===cheap.eff || cents(r.cost-cheap.cost)<=S.paceTol;
+  const pl=open.filter(r=>r.pace).sort(byCost);
+  const good=pl.find(r=>ok(r) && far(r)<=S.paceKm)||null;
+  const pace=good||pl[0]||null, rec=good||cheap;
+  const paceFar=(!good && pace && ok(pace)) ? far(pace) : 0;                        // PACE wäre erlaubt teuer, liegt aber zu weit weg
+  const twin=(rec && rec===cheap) ? open.filter(r=>r!==rec && r!==pace && r.eff===rec.eff).sort((a,b)=>a.dist-b.dist)[0]||null : null;
   rows.sort(S.sort==='naehe' ? (a,b)=>a.dist-b.dist : (a,b)=>a.eff-b.eff||a.dist-b.dist);
   for(const r of rows) r.extra = cheap ? cents(r.cost-cheap.cost) : 0;
-  return {rows,rec,cheap,pace};
+  return {rows,rec,cheap,pace,paceFar,twin,far:rec && rec!==cheap ? far(rec) : 0};
 }
 
 /* ---------- Anzeige ---------- */
@@ -3456,14 +3530,18 @@ function render(){
     setHero(soloHtml('Keine offene Tankstelle','Im Umkreis von '+radiusNow()+' km gibt es '+(aheadOn()?'in Fahrtrichtung ':'')+'gerade keinen Preis für '+fuelName+'.'+(aheadOn()?'':' Vergrößere den Umkreis.')));
   }else{
     const r=c.rec; let tag='Empfehlung · '+fuelName, why='';
+    const km1=d=>d.toFixed(1).replace(/\.0$/,'').replace('.',',')+' km', best='Günstigste Tankstelle'+(r===c.cheap && r.pace?', mit PACE zahlbar':'')+'.'
+      +(c.twin ? ' Gleich teuer'+(kmTxt(c.twin.dist)===kmTxt(r.dist)?' und gleich weit weg: ':', aber weiter weg: ')+esc(title(c.twin.s))+' ('+kmTxt(c.twin.dist)+').' : '');
     if(r.pace){
       tag+=' · PACE';
-      why = (r===c.cheap) ? 'Günstigste Tankstelle, mit PACE zahlbar.'
+      why = (r===c.cheap) ? best
+          : r.eff===c.cheap.eff ? 'Mit PACE zahlbar. Gleich teuer wie '+esc(title(c.cheap.s))+(c.far>0 ? ', nur '+km1(c.far)+' weiter. Erlaubt: '+km1(S.paceKm)+'.' : '.')
           : 'Mit PACE zahlbar. Je Tankung '+eur(r.extra)+' teurer als die günstigste ('+esc(title(c.cheap.s))+', '+c.cheap.eff.toFixed(3).replace('.',',')+' €). Erlaubt: '+eur(S.paceTol)+'.';
     }else{
-      why = !S.pace ? 'Günstigste Tankstelle.'
-          : c.pace ? 'Günstigste Tankstelle. Die beste PACE-Tankstelle ('+esc(title(c.pace.s))+') wäre je Tankung '+eur(c.pace.extra)+' teurer.'
-          : 'Günstigste Tankstelle. Im Umkreis ist keine offene PACE-Tankstelle.';
+      why = !S.pace ? best
+          : c.paceFar>0 ? best+(c.pace.eff===r.eff ? ' Gleich teuer mit PACE: '+esc(title(c.pace.s))+', aber ' : ' Mit PACE: '+esc(title(c.pace.s))+', aber ')+km1(c.paceFar)+' weiter weg. Erlaubt: '+km1(S.paceKm)+'.'
+          : c.pace ? best+' Die beste PACE-Tankstelle ('+esc(title(c.pace.s))+') wäre je Tankung '+eur(c.pace.extra)+' teurer.'
+          : best+' Im Umkreis ist keine offene PACE-Tankstelle.';
     }
     why += ' Gerechnet mit '+String(litersNow()).replace('.',',')+' Litern.';
     const sub = r.club ? 'Preis an der Säule. Mit ClubSmart −'+String(S.clubCt).replace('.',',')+' ct: '+r.eff.toFixed(3).replace('.',',')+' €.' : '';
@@ -3472,7 +3550,7 @@ function render(){
       +(place?'<div class="band"><span class="l">Tanken in</span><div class="place">'+esc(place)+'</div></div>':'')
       +'<div class="hd"><div class="tx"><div class="tag">'+esc(tag)+'</div>'
       +'<div class="name">'+esc(title(r.s))+'</div><div class="addr">'+esc(place?(street(r.s)||addr(r.s)):addr(r.s))+'</div></div>'+spdHtml()+'</div>'
-      +'<div class="big"><div class="price">'+priceHtml(r.price)+'</div><div class="dist '+distClass(r.dist)+'">'+kmTxt(r.dist)+'</div></div>'
+      +'<div class="big"><div class="price">'+priceHtml(r.price)+'</div><div class="dist '+distClass(r.dist)+'">'+kmTxt(r.dist)+'<small>Luftlinie</small></div></div>'
       +(sub?'<div class="sub">'+esc(sub)+'</div>':'')
       +'<div class="why">'+why+'</div>'
       +'<div class="act"><a class="go" href="'+esc(mapsUrl(r.s))+'" target="_blank" rel="noopener">Route starten</a>'+radHtml()+'</div></div>');
@@ -4160,23 +4238,24 @@ function lawList(now){
   return D.law.L.map(o=>{ const t0=new Date(o.d[0],o.d[1]-1,o.d[2]).getTime(), fut=now<t0;
     return {o,t0,fut,days:fut?Math.ceil((t0-now)/TAG):0,show:now<t0+LAW_WEG*TAG}; });
 }
-function lawPick(now){                 // Zeile: die nächste kommende Regel (bis 14 Tage vorher), sonst die jüngste umgesetzte (bis 7 Tage danach)
+function lawPick(now){                 // die nächsten drei kommenden Regeln (bis 14 Tage vorher), sonst die jüngste umgesetzte (bis 7 Tage danach)
   const L=lawList(now);
-  let c=L.filter(x=>x.fut && x.days<=LAW_VOR).sort((a,b)=>a.t0-b.t0);
-  if(!c.length) c=L.filter(x=>!x.fut && now<x.t0+LAW_NACH*TAG).sort((a,b)=>b.t0-a.t0);
-  if(!c.length) return null;
-  return {x:c[0],more:c.filter(x=>x.t0===c[0].t0).length-1};
+  const c=L.filter(x=>x.fut && x.days<=LAW_VOR).sort((a,b)=>a.t0-b.t0);
+  if(c.length) return {l:c.slice(0,LAW_MAX),more:Math.max(0,c.length-LAW_MAX),fut:true};
+  const d=L.filter(x=>!x.fut && now<x.t0+LAW_NACH*TAG).sort((a,b)=>b.t0-a.t0);
+  return d.length ? {l:d.slice(0,1),more:d.length-1,fut:false} : null;
 }
-const LW={key:''};
-function renderLaw(){
+const LW={key:''}, LAW_MAX=3, MON3=['Jan.','Feb.','März','Apr.','Mai','Juni','Juli','Aug.','Sept.','Okt.','Nov.','Dez.'];
+function renderLaw(){                  // Muster D (Svens Wahl vom 30.12.2026): ein Kasten, ein Paragraphenzeichen, blinkt 20 Sekunden und steht dann ruhig
   const el=$('law'), p=S.law ? lawPick(Date.now()) : null; let k='';
-  if(p) k=(p.x.fut?'f':'d')+'|'+p.x.o.t+'|'+p.more;
+  if(p) k=(p.fut?'f':'d')+'|'+p.l.map(x=>x.o.d.join('.')+x.o.t+(x.o.td||'')+(x.o.mon?'m':'')).join('|')+'|'+p.more;
   if(LW.key===k) return; LW.key=k;
   el.hidden=!p; el.textContent=''; if(!p) return;
-  const o=p.x.o, fut=p.x.fut, mk=(c,t)=>{ const s=document.createElement('span'); s.className=c; s.textContent=t; el.appendChild(s); };
-  el.classList.toggle('done',!fut);
-  mk('d'+(fut?' bl':''),(fut?'Ab ':'Seit ')+o.d[2]+'.'+o.d[1]+'.'); mk('t'+(fut?' bl':''),fut?o.t:(o.td||o.t));
-  if(p.more>0) mk('n','+'+p.more); mk('a','›');
+  const dt=o=>(p.fut?'Ab ':'Seit ')+(o.mon ? MON3[o.d[1]-1] : o.d[2]+'.'+o.d[1]+'.');
+  el.classList.toggle('done',!p.fut);
+  el.innerHTML='<span class="x"><span class="z" aria-hidden="true">\u00A7</span><span class="g">'
+    +p.l.map(x=>'<span class="d">'+esc(dt(x.o))+'</span><span class="t">'+esc(p.fut?x.o.t:(x.o.td||x.o.t))+'</span>').join('')
+    +'</span></span><span class="e">'+(p.more>0?'<span class="n">+'+p.more+'</span>':'')+'<span class="a">\u203A</span></span>';
 }
 function lawOpen(){
   const el=$('laws'), now=Date.now(), L=lawList(now).filter(x=>x.show);
@@ -4184,8 +4263,8 @@ function lawOpen(){
   let h='<h2>Was sich beim Sprit ändert</h2><p class="lead">Nur beschlossene Regeln, die den Preis an der Zapfsäule ändern. Stand '+tagTxt(D.law.stand)+'. Ohne Gewähr.</p>';
   if(!L.length) h+='<p class="none">Zurzeit steht in dieser Liste keine Änderung.</p>';
   L.forEach(x=>{ const o=x.o, f=x.fut;
-    h+='<div class="it'+(f?'':' done')+'"><span class="d'+(f?' bl':'')+'">'+(f?'Ab ':'Seit ')+esc(dat(o))+(f?' · '+(x.days===1?'morgen':'in '+x.days+' Tagen'):'')+'</span>'
-      +'<b'+(f?' class="bl"':'')+'>'+esc(f?o.t:(o.td||o.t))+'</b><p>'+esc(f?o.p:(o.pd||o.p))+'</p>'+(o.w?'<span class="w">Wirkung: '+esc(o.w)+'</span>':'')+'</div>'; });
+    h+='<div class="it'+(f?'':' done')+'"><span class="d">'+(f?'Ab ':'Seit ')+esc(dat(o))+(f?' · '+(x.days===1?'morgen':'in '+x.days+' Tagen'):'')+'</span>'
+      +'<b>'+esc(f?o.t:(o.td||o.t))+'</b><p>'+esc(f?o.p:(o.pd||o.p))+'</p>'+(o.w?'<span class="w">Wirkung: '+esc(o.w)+'</span>':'')+'</div>'; });
   h+='<p class="foot">Quellen: '+esc(D.law.quelle)+'. Die Liste wird von Hand gepflegt. Neue Beschlüsse kommen mit der Datendatei.</p>'
     +'<div class="acts"><button class="btn ghost" id="btnLawClose" type="button">Schließen</button></div>';
   el.innerHTML=h; el.hidden=false; el.scrollTop=0;
@@ -4305,7 +4384,7 @@ async function datCheck(){
   else if(h!==null){ nimmHinweis(h); datLS.set('hinweis',h); }
   if(p===false){ datLS.set('pace',null); nimmPace(null); D.msg.pace='PACE-Datei fehlt. Es gilt die Liste aus der App.'; }
   else if(p!==null){ if(nimmPace(p)) datLS.set('pace',p); }
-  LW.key=null; datZeigen(); render();
+  datZeigen(); render();
 }
 function datZeigen(){                  // Fußzeile, Stände und Quellen
   const f=$('fass'), w=$('datw'), z=(el,t)=>{ const x=document.createElement('span'); x.textContent=t; el.appendChild(x); };
@@ -4391,13 +4470,28 @@ $('btnDemo').addEventListener('click',()=>{
 });
 
 /* ---------- Bedienung ---------- */
+/* Päckchen in den Einstellungen (Svens Wahl vom 30.12.2026): zu Beginn offen, die App merkt sich, was zugeklappt ist.
+   Beschreibungen stecken hinter dem kleinen i und sind bei jedem Öffnen der Einstellungen zu. */
+const PKS='tankapp.paeckchen';
+function pkLies(){ try{ const v=JSON.parse(localStorage.getItem(PKS)||'[]'); return Array.isArray(v)?v.map(String):[]; }catch(e){ return []; } }
+function pkStell(h,auf){ h.setAttribute('aria-expanded',String(auf)); $(h.getAttribute('aria-controls')).hidden=!auf; }
+function pkZeig(){
+  const zu=pkLies();
+  document.querySelectorAll('.pk').forEach(p=>pkStell(p.querySelector('.pkh'), !zu.includes(p.dataset.pk) || (p.dataset.pk==='key' && !S.key)));
+  document.querySelectorAll('.ib').forEach(b=>pkStell(b,false));
+}
+$('settings').addEventListener('click',e=>{
+  const h=e.target.closest('.pkh, .ib'); if(!h) return;
+  pkStell(h,h.getAttribute('aria-expanded')!=='true');
+  if(h.classList.contains('pkh')) try{ localStorage.setItem(PKS,JSON.stringify([...document.querySelectorAll('.pk')].filter(p=>p.querySelector('.pkb').hidden).map(p=>p.dataset.pk))); }catch(err){}
+});
 function openSettings(on){
-  const el=$('settings'); el.hidden=!on; $('btnSet').setAttribute('aria-expanded',String(on));
-  if(on) fillSettings();
+  const el=$('settings'), war=!el.hidden; el.hidden=!on; $('btnSet').setAttribute('aria-expanded',String(on));
+  if(on && !war){ fillSettings(); pkZeig(); }      // nur beim Öffnen füllen, sonst gehen Eingaben verloren, solange der Schlüssel fehlt
 }
 function fillSettings(){
   if(document.activeElement!==$('apiKey')) $('apiKey').value=S.key;
-  $('litersDiesel').value=S.litersDiesel; $('litersE10').value=S.litersE10; $('detour').value=S.detour; $('paceTol').value=S.paceTol;
+  $('litersDiesel').value=S.litersDiesel; $('litersE10').value=S.litersE10; $('detour').value=S.detour; $('paceTol').value=S.paceTol; $('paceKm').value=S.paceKm;
   $('club').checked=S.club; $('clubCt').value=S.clubCt; $('closed').checked=S.closed; $('wake').checked=S.wake; $('theme').value=S.theme;
   $('pace').checked=S.pace; $('spdWide').value=S.spdWide; $('spdAhead').value=S.spdAhead; $('hist').checked=S.hist;
   $('wideKm').value=S.wideKm; $('distG').value=S.distG; $('distY').value=S.distY; $('distO').value=S.distO;
@@ -4411,7 +4505,7 @@ $('btnShowKey').addEventListener('click',()=>{ const i=$('apiKey'), show=i.type=
 $('btnSave').addEventListener('click',()=>{
   const oldKey=S.key;
   S.key=$('apiKey').value.trim();
-  S.litersDiesel=num('litersDiesel',DEF.litersDiesel,5,150); S.litersE10=num('litersE10',DEF.litersE10,5,150); S.detour=num('detour',DEF.detour,0,2); S.paceTol=num('paceTol',DEF.paceTol,0,20);
+  S.litersDiesel=num('litersDiesel',DEF.litersDiesel,5,150); S.litersE10=num('litersE10',DEF.litersE10,5,150); S.detour=num('detour',DEF.detour,0,2); S.paceTol=num('paceTol',DEF.paceTol,0,20); S.paceKm=Math.round(num('paceKm',DEF.paceKm,0,PACEKM_MAX)*10)/10;
   S.club=$('club').checked; S.clubCt=num('clubCt',DEF.clubCt,0,20); S.closed=$('closed').checked; S.wake=$('wake').checked; S.theme=$('theme').value;
   S.hist=$('hist').checked; G.hT=0;
   S.pace=$('pace').checked; S.spdWide=Math.round(num('spdWide',DEF.spdWide,SPD_MIN,SPD_MAX)); S.spdAhead=Math.round(num('spdAhead',DEF.spdAhead,SPD_MIN,SPD_MAX));
