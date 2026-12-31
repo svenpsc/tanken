@@ -5,8 +5,11 @@
 # Beispiel (ohne das # am Anfang):
 #   05.01.2027 - 12.01.2027 Hier steht Dein freier Text
 #
+# Mit Beschreibung zum Aufklappen: Titel, senkrechter Strich |, Beschreibung. Ein · trennt mehrere Punkte.
+#   05.01.2027 - 12.01.2027 Titel | erster Punkt · zweiter Punkt
+#
 # Der Text ist vom ersten bis zum letzten Tag zu sehen, beide Tage zählen ganz.
 # Achtung: Diese Datei ist öffentlich. Bitte nichts Privates hineinschreiben.
 
-30.12.2026 - 01.01.2027 Neue App-Version 1.1 vom 30.12.2026 (vorher 1.0): Gesetze mit § · Kürzester Weg · Luftlinie · Einstellungen geordnet
+31.12.2026 - 02.01.2027 Neue App-Version vom 31.12.2026 | Version 1.2 (vorher 1.1) · Gesetze klappen nach 20 Sekunden zu · Neuerungen zum Aufklappen
 31.12.2026 - 02.01.2027 Frohes, gesundes und erfolgreiches neues Jahr 2027

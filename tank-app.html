@@ -2,7 +2,7 @@
 <html lang="de" data-theme="auto">
 <head>
 <meta charset="utf-8">
-<meta name="fassung" content="2026-12-30 19:15">
+<meta name="fassung" content="2026-12-31 21:50">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0F1C2B">
 <title>Tank-App</title>
@@ -330,6 +330,9 @@ footer details span{display:block;margin:0 0 9px}
 .lawline .t{min-width:0;overflow-wrap:anywhere}
 .lawline .e{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;color:var(--muted)}
 .lawline .n{font-size:12.5px} .lawline .a{font-size:20px}
+.lawline.ruhig .x{animation:none} .lawline.zu .e{flex-direction:row;gap:8px} .lawline.zu .n{font-size:14px}
+.cv{flex:none;width:18px;height:18px;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:700;line-height:1;transform:rotate(90deg)}
+[aria-expanded="true"]>.cv{transform:rotate(-90deg)}
 .lawline.done{border-color:var(--line)} .lawline.done .x{animation:none} .lawline.done .d{color:var(--muted)} .lawline.done .z{background:var(--muted)}
 @keyframes lawbl{0%,100%{opacity:1}50%{opacity:.18}}
 .laws{position:fixed;inset:0;z-index:60;background:var(--bg);color:var(--ink);padding:16px 16px 20px;overflow:auto}
@@ -348,6 +351,9 @@ footer details span{display:block;margin:0 0 9px}
 .ownline .x{display:flex;align-items:center;gap:10px;flex:1;min-width:0;animation:lawbl calc(20s/14) ease-in-out 14}
 .ownline svg{flex:none;width:26px;height:26px}
 .ownline .t{flex:1;min-width:0;overflow-wrap:anywhere}
+.ownline.k{flex-wrap:wrap;cursor:pointer}
+.ownline .dsc{flex:0 0 100%;box-sizing:border-box;margin:-4px 0 2px;padding:0 0 0 36px;font-size:14.5px;font-weight:500;line-height:1.4;color:var(--ink);overflow-wrap:anywhere} .ownline .dsc[hidden]{display:none}
+.ownline .dsc .li{position:relative;padding-left:12px} .ownline .dsc .li::before{content:'\00B7';position:absolute;left:2px;font-weight:800}
 footer #fass span{display:block}
 footer #datw{flex:0 0 100%;color:var(--warn);font-weight:600} footer #datw span{display:block}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -509,7 +515,7 @@ footer #datw{flex:0 0 100%;color:var(--warn);font-weight:600} footer #datw span{
       <div class="f"><span class="ln"><label for="pauseMin">Pausen-Hinweis nach Minuten Fahrt</label><button class="ib" type="button" aria-expanded="false" aria-controls="b_pauseMin" aria-label="Beschreibung: Pausen-Hinweis nach Minuten Fahrt">i</button></span><input id="pauseMin" type="number" min="0" max="300" step="5">
         <div class="bs" id="b_pauseMin" hidden><small>Erlaubt sind 30 bis 300 Minuten. 0 schaltet den Hinweis aus. Eine Pause sind 15 Minuten Stillstand oder 15 Minuten ohne die App. Danach zählt die App neu. Sie zählt nur, solange sie zu sehen ist.</small></div></div>
       <div class="f"><span class="ln"><label for="law_">Hinweis auf gesetzliche Änderungen</label><button class="ib" type="button" aria-expanded="false" aria-controls="b_law_" aria-label="Beschreibung: Hinweis auf gesetzliche Änderungen">i</button></span><input id="law_" type="checkbox">
-        <div class="bs" id="b_law_" hidden><small>Zeigt beschlossene Regeln, die den Preis an der Zapfsäule ändern, ab 14 Tagen vor dem Stichtag und bis 7 Tage danach, höchstens die nächsten drei. Kommendes blinkt 20 Sekunden und steht dann ruhig. Tippe darauf, um die Beschreibung zu lesen. Stand der Liste: <span data-stand="law"></span>. Ohne Gewähr.</small></div></div>
+        <div class="bs" id="b_law_" hidden><small>Zeigt beschlossene Regeln, die den Preis an der Zapfsäule ändern, ab 14 Tagen vor dem Stichtag und bis 7 Tage danach, höchstens die nächsten drei. Kommendes blinkt nach dem Öffnen der App 20 Sekunden. Danach bleibt nur die erste Zeile stehen. Ein Tipp zeigt für 20 Sekunden wieder alle drei. Ein zweiter Tipp öffnet die Liste mit den Beschreibungen. Stand der Liste: <span data-stand="law"></span>. Ohne Gewähr.</small></div></div>
       <p class="sharerow"><button class="btn ghost" id="btnLaw" type="button">Was sich beim Sprit ändert</button></p>
       </div>
     </section>
@@ -4245,18 +4251,24 @@ function lawPick(now){                 // die nächsten drei kommenden Regeln (b
   const d=L.filter(x=>!x.fut && now<x.t0+LAW_NACH*TAG).sort((a,b)=>b.t0-a.t0);
   return d.length ? {l:d.slice(0,1),more:d.length-1,fut:false} : null;
 }
-const LW={key:''}, LAW_MAX=3, MON3=['Jan.','Feb.','März','Apr.','Mai','Juni','Juli','Aug.','Sept.','Okt.','Nov.','Dez.'];
-function renderLaw(){                  // Muster D (Svens Wahl vom 30.12.2026): ein Kasten, ein Paragraphenzeichen, blinkt 20 Sekunden und steht dann ruhig
+const KLAPP_MS=20000;                  // so lange bleibt ein Kasten offen, dann klappt er von selbst zu (Svens Wahl vom 31.12.2026)
+const LW={key:'',inh:'',bis:0,ruhig:false,uhr:0}, LAW_MAX=3, MON3=['Jan.','Feb.','März','Apr.','Mai','Juni','Juli','Aug.','Sept.','Okt.','Nov.','Dez.'];
+function lawAuf(){ LW.bis=Date.now()+KLAPP_MS; clearTimeout(LW.uhr); LW.uhr=setTimeout(renderLaw,KLAPP_MS+20); }
+function renderLaw(){                  // Muster D, Vorschlag B: neuer Inhalt steht 20 Sekunden mit bis zu drei Zeilen da und blinkt, danach bleibt nur die erste Zeile
   const el=$('law'), p=S.law ? lawPick(Date.now()) : null; let k='';
   if(p) k=(p.fut?'f':'d')+'|'+p.l.map(x=>x.o.d.join('.')+x.o.t+(x.o.td||'')+(x.o.mon?'m':'')).join('|')+'|'+p.more;
-  if(LW.key===k) return; LW.key=k;
+  const frisch=LW.inh!==k; if(frisch){ LW.inh=k; LW.ruhig=false; if(p) lawAuf(); }
+  const viele=!!p && p.l.length>1, zu=viele && Date.now()>=LW.bis, s=k+(zu?'|zu':'|auf');
+  if(LW.key===s) return; LW.key=s; if(!frisch) LW.ruhig=true;
   el.hidden=!p; el.textContent=''; if(!p) return;
-  const dt=o=>(p.fut?'Ab ':'Seit ')+(o.mon ? MON3[o.d[1]-1] : o.d[2]+'.'+o.d[1]+'.');
-  el.classList.toggle('done',!p.fut);
+  const dt=o=>(p.fut?'Ab ':'Seit ')+(o.mon ? MON3[o.d[1]-1] : o.d[2]+'.'+o.d[1]+'.'), l=zu ? p.l.slice(0,1) : p.l, rest=p.more+p.l.length-l.length;
+  el.classList.toggle('done',!p.fut); el.classList.toggle('zu',zu); el.classList.toggle('ruhig',LW.ruhig);
+  if(viele) el.setAttribute('aria-expanded',String(!zu)); else el.removeAttribute('aria-expanded');
   el.innerHTML='<span class="x"><span class="z" aria-hidden="true">\u00A7</span><span class="g">'
-    +p.l.map(x=>'<span class="d">'+esc(dt(x.o))+'</span><span class="t">'+esc(p.fut?x.o.t:(x.o.td||x.o.t))+'</span>').join('')
-    +'</span></span><span class="e">'+(p.more>0?'<span class="n">+'+p.more+'</span>':'')+'<span class="a">\u203A</span></span>';
+    +l.map(x=>'<span class="d">'+esc(dt(x.o))+'</span><span class="t">'+esc(p.fut?x.o.t:(x.o.td||x.o.t))+'</span>').join('')
+    +'</span></span><span class="e">'+(rest>0?'<span class="n">+'+rest+'</span>':'')+(zu?'<span class="cv">\u203A</span>':'<span class="a">\u203A</span>')+'</span>';
 }
+function lawTipp(){ if($('law').classList.contains('zu')){ lawAuf(); renderLaw(); } else lawOpen(); }      // zugeklappt: erst die drei Titel, dann die Liste
 function lawOpen(){
   const el=$('laws'), now=Date.now(), L=lawList(now).filter(x=>x.show);
   const dat=o=>o.mon ? MONATE[o.d[1]-1]+' '+o.d[0] : ('0'+o.d[2]).slice(-2)+'.'+('0'+o.d[1]).slice(-2)+'.'+o.d[0];
@@ -4269,8 +4281,8 @@ function lawOpen(){
     +'<div class="acts"><button class="btn ghost" id="btnLawClose" type="button">Schließen</button></div>';
   el.innerHTML=h; el.hidden=false; el.scrollTop=0;
 }
-$('law').addEventListener('click',lawOpen);
-$('law').addEventListener('keydown',e=>{ if(e.key==='Enter' || e.key===' '){ e.preventDefault(); lawOpen(); } });
+$('law').addEventListener('click',lawTipp);
+$('law').addEventListener('keydown',e=>{ if(e.key==='Enter' || e.key===' '){ e.preventDefault(); lawTipp(); } });
 $('btnLaw').addEventListener('click',lawOpen);
 $('laws').addEventListener('click',e=>{ if(e.target.closest('#btnLawClose')) $('laws').hidden=true; });
 
@@ -4328,7 +4340,9 @@ function lesHinweis(txt){
     const y=v=>v.length===2 ? 2000+Number(v) : Number(v), a=[y(m[3]),+m[2],+m[1]], b=[y(m[6]),+m[5],+m[4]];
     if(!tagOk(...a) || !tagOk(...b)) return false;
     const von=new Date(a[0],a[1]-1,a[2]).getTime(), bis=new Date(b[0],b[1]-1,b[2]+1).getTime(); if(bis<=von) return false;      // der letzte Tag zählt ganz
-    L.push({a:von,b:bis,t:m[7].length>OWN_MAX ? m[7].slice(0,OWN_MAX-1).trim()+'…' : m[7]}); return true;
+    const s=m[7].length>OWN_MAX ? m[7].slice(0,OWN_MAX-1).trim()+'…' : m[7], i=s.indexOf('|');      // Titel | Beschreibung
+    const t=(i<0 ? s : s.slice(0,i)).trim(), d=i<0 ? '' : s.slice(i+1).trim(); if(!t) return false;
+    L.push({a:von,b:bis,t,d,k:t+'|'+d}); return true;
   });
   return {L,bad};
 }
@@ -4396,16 +4410,29 @@ function datZeigen(){                  // Fußzeile, Stände und Quellen
 
 /* ---------- Freier Text (Svens Wahl vom 29.12.2026) ---------- */
 /* Nur im Zeitraum aus der Datei. Zeichen und Text sind blau, blinken 20 Sekunden ab dem Erscheinen und stehen dann ruhig.
-   In den Einstellungen gibt es mit Absicht keinen Schalter dafür. Schon gezeigte Texte bleiben stehen, damit das Blinken nicht neu beginnt. */
+   In den Einstellungen gibt es mit Absicht keinen Schalter dafür. Schon gezeigte Texte bleiben stehen, damit das Blinken nicht neu beginnt.
+   Steht in der Zeile ein senkrechter Strich, zeigt die App nur den Titel davor. Die Beschreibung dahinter klappt nach einem Tipp auf,
+   beim zweiten Tipp oder nach 20 Sekunden wieder zu. Ein Punkt in der Mitte ( · ) trennt mehrere Punkte der Beschreibung. */
 const OW=new Map();
+function ownKlapp(el,auf){ el.setAttribute('aria-expanded',String(auf)); el.querySelector('.dsc').hidden=!auf; clearTimeout(el.uhr); if(auf) el.uhr=setTimeout(()=>ownKlapp(el,false),KLAPP_MS); }
 function renderOwn(){
-  const now=Date.now(), L=D.own.filter(x=>now>=x.a && now<x.b), box=$('own'), da=new Set(L.map(x=>x.t));
-  OW.forEach((el,k)=>{ if(!da.has(k)){ el.remove(); OW.delete(k); } });
+  const now=Date.now(), L=D.own.filter(x=>now>=x.a && now<x.b), box=$('own'), da=new Set(L.map(x=>x.k));
+  OW.forEach((el,k)=>{ if(!da.has(k)){ clearTimeout(el.uhr); el.remove(); OW.delete(k); } });
   L.forEach(x=>{
-    if(OW.has(x.t)) return;
+    if(OW.has(x.k)) return;
     const el=document.createElement('div'); el.className='ownline'; el.setAttribute('role','note');
     el.innerHTML='<span class="x"><svg viewBox="0 0 24 24" role="img" aria-label="Information"><circle cx="12" cy="12" r="11" fill="currentColor"/><circle cx="12" cy="7" r="1.6" fill="var(--card)"/><rect x="10.6" y="10.2" width="2.8" height="8" rx="1.2" fill="var(--card)"/></svg><span class="t"></span></span>';
-    el.querySelector('.t').textContent=x.t; box.appendChild(el); OW.set(x.t,el);
+    el.querySelector('.t').textContent=x.t;
+    const P=x.d.split('\u00B7').map(y=>y.trim()).filter(Boolean);
+    if(P.length){
+      el.classList.add('k'); el.setAttribute('role','button'); el.tabIndex=0;
+      el.insertAdjacentHTML('beforeend','<span class="cv" aria-hidden="true">\u203A</span><div class="dsc" hidden></div>');
+      const D_=el.querySelector('.dsc');
+      P.forEach(y=>{ const z=document.createElement('div'); if(P.length>1) z.className='li'; z.textContent=y; D_.appendChild(z); });
+      const um=()=>ownKlapp(el,el.getAttribute('aria-expanded')!=='true'); el.setAttribute('aria-expanded','false');
+      el.addEventListener('click',um); el.addEventListener('keydown',e=>{ if(e.key==='Enter' || e.key===' '){ e.preventDefault(); um(); } });
+    }
+    box.appendChild(el); OW.set(x.k,el);
   });
   box.hidden=!OW.size;
 }
